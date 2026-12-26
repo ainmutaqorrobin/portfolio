@@ -14,13 +14,14 @@ import {
 import { RESUME_FILENAME } from '@/components/resume-link'
 import { track, trackEvent } from '@/lib/analytics'
 import { siteProfile } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Contact',
     description:
         'Start a project with Ain Mutaqorrobin. Answer three quick questions, send them on WhatsApp or by email, and get a reply within one working day.',
-    alternates: { canonical: '/contact' },
-}
+    path: '/contact',
+})
 
 export default function ContactPage() {
     const {

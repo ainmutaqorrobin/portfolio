@@ -5,13 +5,14 @@ import { Eyebrow, PageTitle, reveal, SectionHeading } from '@/components/ui'
 import { LiveProjects } from '@/components/work/live-projects'
 import { WorkList } from '@/components/work/work-list'
 import { engineeringProjects } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Work',
     description:
-        'Two live apps you can try, and the tools and infrastructure projects behind them, by Ain Mutaqorrobin.',
-    alternates: { canonical: '/work' },
-}
+        'Two live apps you can open and try, and the tools and infrastructure Ain Mutaqorrobin builds for other engineers.',
+    path: '/work',
+})
 
 export default function WorkPage() {
     return (

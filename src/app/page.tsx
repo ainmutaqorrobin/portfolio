@@ -1,5 +1,8 @@
+import { HowItWorks } from '@/components/services/how-it-works'
+import { ServiceCards } from '@/components/services/service-cards'
 import { NavLink } from '@/components/site/nav-link'
 import { PageTransition } from '@/components/site/page-transition'
+import { StartProjectCta } from '@/components/site/start-project-cta'
 import {
     buttonGhost,
     buttonPrimary,
@@ -45,8 +48,7 @@ const structuredData = {
 }
 
 export default function HomePage() {
-    const { name, role, city, headline, tagline, status, dayJob, contact } =
-        siteProfile
+    const { name, role, city, headline, tagline, status, dayJob } = siteProfile
 
     return (
         <PageTransition>
@@ -113,6 +115,24 @@ export default function HomePage() {
                 style={reveal(4)}
             >
                 <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+                    <SectionHeading label="Services">
+                        Four things I can build for you.
+                    </SectionHeading>
+                    <NavLink
+                        href="/services"
+                        className="flex min-h-11 items-center font-mono text-[13px] hover:text-accent"
+                    >
+                        All services →
+                    </NavLink>
+                </div>
+                <ServiceCards />
+            </section>
+
+            <section
+                className="reveal flex flex-col gap-7 border-t border-line py-14"
+                style={reveal(5)}
+            >
+                <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
                     <SectionHeading label="Live work">
                         Two apps you can try right now.
                     </SectionHeading>
@@ -126,7 +146,7 @@ export default function HomePage() {
                 <LiveProjects place="home" />
             </section>
 
-            <SplitSection order={5} label="At my day job">
+            <SplitSection order={6} label="At my day job">
                 <div className="flex flex-col gap-5">
                     <p className="max-w-2xl text-lg leading-relaxed text-body">
                         {dayJob.note}
@@ -141,38 +161,9 @@ export default function HomePage() {
                 </div>
             </SplitSection>
 
-            <section
-                className="reveal flex flex-col items-start gap-6 border-t border-line py-16"
-                style={reveal(6)}
-            >
-                <h2 className="font-mono text-[clamp(30px,5.4vw,52px)] leading-[1.05] font-extrabold tracking-[-0.045em] text-balance">
-                    Have an app in mind?
-                </h2>
-                <p className="max-w-xl text-lg leading-relaxed text-body">
-                    Answer three quick questions and I will reply within one
-                    working day.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                    <NavLink
-                        href="/contact"
-                        className={buttonPrimary}
-                        {...track(trackEvent.startProject, {
-                            place: 'home-end',
-                        })}
-                    >
-                        Start a project
-                    </NavLink>
-                    <a
-                        href={contact.whatsapp}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={buttonGhost}
-                        {...track(trackEvent.whatsapp, { place: 'home-end' })}
-                    >
-                        Message me on WhatsApp ↗
-                    </a>
-                </div>
-            </section>
+            <HowItWorks order={6} />
+
+            <StartProjectCta place="home-end" order={6} />
         </PageTransition>
     )
 }

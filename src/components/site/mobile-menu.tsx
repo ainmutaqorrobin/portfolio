@@ -225,6 +225,14 @@ export function MobileMenu({
                             </li>
                         ))}
                     </ul>
+                    {/* Not in the page list above: it is for recruiters. */}
+                    <NavLink
+                        href="/experience"
+                        onClick={onClose}
+                        className="flex min-h-11 items-center self-start font-mono text-[13px] text-dim transition-colors hover:text-accent"
+                    >
+                        Experience and résumé →
+                    </NavLink>
                 </div>
 
                 <p
@@ -234,7 +242,7 @@ export function MobileMenu({
                     <span aria-hidden className="text-ok">
                         ●
                     </span>{' '}
-                    {siteProfile.status} · {siteProfile.location}
+                    {siteProfile.status} · {siteProfile.city}
                 </p>
             </div>
         </div>

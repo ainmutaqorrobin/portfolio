@@ -185,6 +185,51 @@ function homeCard(profile) {
 ${footRow(profile)}`)
 }
 
+/** The four service titles, numbered, two to a row. */
+const servicesCss = `
+.label { margin-top: 44px; font-size: 20px; color: #ffb224; }
+h1 { margin-top: 14px; font-size: 62px; }
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 40px;
+    border: 1px solid #2a2925;
+    background: #2a2925;
+}
+.cell {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 22px 24px;
+    background: #0f0f0e;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.cell .mono { font-size: 15px; font-weight: 400; color: #ffb224; }
+`
+
+function servicesCard(profile, services) {
+    const cells = services.services
+        .map(
+            (service, index) => `<div class="cell">
+    <span class="mono">${String(index + 1).padStart(2, '0')}</span>
+    <span>${esc(service.title)}</span>
+</div>`
+        )
+        .join('\n')
+
+    return page(
+        `${topRow(profile)}
+<p class="label mono">Services</p>
+<h1>What I can build for you.</h1>
+<div class="grid">${cells}</div>
+${footRow(profile)}`,
+        servicesCss
+    )
+}
+
 function render(name, html) {
     const workDir = mkdtempSync(join(tmpdir(), 'og-'))
     const source = join(workDir, `${name}.html`)
@@ -225,5 +270,7 @@ if (!existsSync(chrome)) {
 }
 
 const profile = readJson('src/data/profile.json')
+const services = readJson('src/data/services.json')
 
 render('og-image', homeCard(profile))
+render('og-services', servicesCard(profile, services))

@@ -1,5 +1,6 @@
 import profile from '@/data/profile.json'
 import projects from '@/data/projects.json'
+import services from '@/data/services.json'
 
 export const siteUrl = 'https://mutaqorrobin.online'
 export const siteTitle =
@@ -159,7 +160,30 @@ export type Profile = {
     skills: Record<string, string[]>
 }
 
+/** One thing a client can hire Ain for. */
+export type Service = {
+    /** Anchor on the Services page, e.g. `/services#web-app`. */
+    id: string
+    title: string
+    /** What the client gets, in one line. */
+    promise: string
+    /** Where Ain has already done it. */
+    proof: string
+    /** Internal pages that back the proof up. */
+    links: { label: string; href: string }[]
+}
+
+export type Services = {
+    intro: string
+    services: Service[]
+    /** What comes with every project, whichever service it is. */
+    included: { title: string; text: string }[]
+    /** How a project runs, from the first message to after launch. */
+    steps: { title: string; text: string }[]
+}
+
 export const siteProfile = profile as Profile
+export const siteServices = services as Services
 export const siteProjects = projects as Project[]
 
 export function getProject(slug: string) {

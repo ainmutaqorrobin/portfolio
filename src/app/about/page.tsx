@@ -12,13 +12,14 @@ import {
 } from '@/components/ui'
 import { StackIcon } from '@/components/stack-icon'
 import { siteProfile } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'About',
     description:
-        'How Ain Mutaqorrobin works, the current learning focus, and the full technology stack.',
-    alternates: { canonical: '/about' },
-}
+        'Who Ain Mutaqorrobin is, how he works, and the tools he builds web and mobile apps with.',
+    path: '/about',
+})
 
 export default function AboutPage() {
     const { name, about, principles, skills, learning, location, portrait } =

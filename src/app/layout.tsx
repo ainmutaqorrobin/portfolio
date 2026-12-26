@@ -5,6 +5,7 @@ import { Analytics } from '@/components/site/analytics'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { siteDescription, siteTitle, siteUrl } from '@/lib/content'
+import { shareImages, siteName } from '@/lib/metadata'
 import './globals.css'
 
 const monoFont = Martian_Mono({
@@ -32,22 +33,15 @@ export const metadata: Metadata = {
         url: '/',
         title: siteTitle,
         description: siteDescription,
-        siteName: 'Ain Mutaqorrobin Portfolio',
+        siteName,
         locale: 'en_MY',
-        images: [
-            {
-                url: '/og-image.png',
-                width: 1200,
-                height: 630,
-                alt: 'One engineer for your whole app. Ain Mutaqorrobin, Software Engineer.',
-            },
-        ],
+        images: [shareImages.home],
     },
     twitter: {
         card: 'summary_large_image',
         title: siteTitle,
         description: siteDescription,
-        images: ['/og-image.png'],
+        images: [shareImages.home.url],
     },
     robots: {
         index: true,

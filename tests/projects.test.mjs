@@ -8,6 +8,7 @@ const readJson = (file) =>
 
 const projects = readJson('src/data/projects.json')
 const profile = readJson('src/data/profile.json')
+const services = readJson('src/data/services.json')
 const statuses = new Set(['development', 'deprecated', 'live'])
 
 test('projects.json contains the required project fields', () => {
@@ -156,6 +157,59 @@ test('the portraits exist in public/', () => {
     }
 })
 
+test('each service says what it is and links to where it was done', () => {
+    const list = services.services
+    assert.equal(list.length, 4, 'the home page grid is laid out for four')
+
+    const ids = list.map((service) => service.id)
+    assert.equal(new Set(ids).size, ids.length, 'service ids must be unique')
+
+    // The pages a proof link may point at, plus every project page.
+    const pages = new Set(['/work', '/experience', '/about', '/contact'])
+    for (const project of projects) pages.add(`/work/${project.slug}`)
+
+    for (const service of list) {
+        // The id is the anchor in /services#id.
+        assert.match(service.id, /^[a-z0-9-]+$/, `bad id: ${service.id}`)
+        for (const key of ['title', 'promise', 'proof']) {
+            assert.equal(typeof service[key], 'string', `${service.id}.${key}`)
+            assert.ok(service[key].length > 0, `${service.id}.${key}`)
+        }
+        assert.ok(service.links.length > 0, `${service.id} has no proof link`)
+        for (const link of service.links) {
+            assert.equal(typeof link.label, 'string')
+            assert.ok(
+                pages.has(link.href),
+                `${service.id} links to a page that does not exist: ${link.href}`
+            )
+        }
+    }
+})
+
+test('the services page says how a project runs and what is included', () => {
+    assert.equal(typeof services.intro, 'string')
+    assert.ok(services.intro.length > 0)
+    assert.equal(
+        services.steps.length,
+        5,
+        'the steps grid is laid out for five'
+    )
+    assert.equal(services.included.length, 3, 'the grid is laid out for three')
+    for (const item of [...services.steps, ...services.included]) {
+        assert.equal(typeof item.title, 'string')
+        assert.ok(item.title.length > 0)
+        assert.equal(typeof item.text, 'string')
+        assert.ok(item.text.length > 0, `${item.title} has no text`)
+    }
+})
+
+test('the share images exist in public/', () => {
+    for (const image of ['og-image.png', 'og-services.png']) {
+        const file = path.resolve(process.cwd(), 'public', image)
+        assert.ok(fs.existsSync(file), `missing ${image}: run npm run og`)
+    }
+})
+
 // Shell commands may need a semicolon, so `deploy` steps are left out.
 const copyStrings = (value, key = '') => {
     if (key === 'deploy') return []
@@ -168,7 +222,12 @@ const copyStrings = (value, key = '') => {
 }
 
 test('copy avoids em dashes and semicolons', () => {
-    for (const text of [...copyStrings(profile), ...copyStrings(projects)]) {
+    const copy = [
+        ...copyStrings(profile),
+        ...copyStrings(projects),
+        ...copyStrings(services),
+    ]
+    for (const text of copy) {
         assert.doesNotMatch(text, /[—;]/, `reword: ${text.slice(0, 80)}`)
     }
 })

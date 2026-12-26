@@ -11,14 +11,15 @@ import {
 } from '@/components/ui'
 import { ResumeLink } from '@/components/resume-link'
 import { siteProfile } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 import { cn } from '@/lib/utils'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Experience',
     description:
         'Work history, education and certifications of Ain Mutaqorrobin, software engineer in Kuala Lumpur.',
-    alternates: { canonical: '/experience' },
-}
+    path: '/experience',
+})
 
 export default function ExperiencePage() {
     const { workExperience, education, certifications } = siteProfile

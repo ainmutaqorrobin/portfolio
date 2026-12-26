@@ -23,6 +23,7 @@ import {
     statusTone,
     type Project,
 } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 import { cn } from '@/lib/utils'
 
 export const dynamicParams = false
@@ -37,11 +38,11 @@ export async function generateMetadata({
     const { slug } = await params
     const project = getProject(slug)
     if (!project) return {}
-    return {
+    return pageMetadata({
         title: project.name,
         description: project.plain?.summary ?? project.tagline,
-        alternates: { canonical: `/work/${project.slug}` },
-    }
+        path: `/work/${project.slug}`,
+    })
 }
 
 function liveLabel(url: string) {
