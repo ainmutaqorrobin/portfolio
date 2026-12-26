@@ -100,7 +100,7 @@ export default function HomePage() {
                     <NavLink href="/contact" className={buttonGhost}>
                         Get in touch
                     </NavLink>
-                    <ResumeLink className={buttonGhost}>
+                    <ResumeLink className={buttonGhost} place="home">
                         Download resume
                     </ResumeLink>
                 </div>

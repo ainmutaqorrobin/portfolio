@@ -22,3 +22,5 @@ deploy
 # Scratch output from the Playwright browser tool (screenshots, logs)
 .playwright-mcp
 
+# Lighthouse CI reports (npm run lighthouse)
+.lighthouseci

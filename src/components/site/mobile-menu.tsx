@@ -6,6 +6,7 @@ import { ContactIcon, type ContactKind } from '@/components/contact-icon'
 import { ResumeLink } from '@/components/resume-link'
 import { NavLink } from '@/components/site/nav-link'
 import { buttonPrimary } from '@/components/ui'
+import { track, trackEvent } from '@/lib/analytics'
 import { siteProfile } from '@/lib/content'
 import { isActive, navItems } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
@@ -60,11 +61,22 @@ const contactLinks = (): {
     kind: ContactKind
     label: string
     href: string
+    tracking?: Record<string, string>
 }[] => {
     const { contact } = siteProfile
     return [
-        { kind: 'email', label: 'Email', href: `mailto:${contact.email}` },
-        { kind: 'whatsapp', label: 'WhatsApp', href: contact.whatsapp },
+        {
+            kind: 'email',
+            label: 'Email',
+            href: `mailto:${contact.email}`,
+            tracking: track(trackEvent.email, { place: 'menu' }),
+        },
+        {
+            kind: 'whatsapp',
+            label: 'WhatsApp',
+            href: contact.whatsapp,
+            tracking: track(trackEvent.whatsapp, { place: 'menu' }),
+        },
         { kind: 'github', label: 'GitHub', href: contact.github },
         { kind: 'linkedin', label: 'LinkedIn', href: contact.linkedin },
     ]
@@ -181,7 +193,10 @@ export function MobileMenu({
                     className="menu-item flex flex-col gap-5"
                     style={{ '--i': navItems.length } as CSSProperties}
                 >
-                    <ResumeLink className={cn(buttonPrimary, 'justify-center')}>
+                    <ResumeLink
+                        place="menu"
+                        className={cn(buttonPrimary, 'justify-center')}
+                    >
                         Download resume
                     </ResumeLink>
                     <ul className="grid grid-cols-4 gap-2">
@@ -196,6 +211,7 @@ export function MobileMenu({
                                     }
                                     rel="noreferrer"
                                     className="flex min-h-12 flex-col items-center justify-center gap-1.5 border border-line-strong py-2.5 text-fg transition-colors hover:border-accent hover:text-accent"
+                                    {...link.tracking}
                                 >
                                     <ContactIcon
                                         kind={link.kind}

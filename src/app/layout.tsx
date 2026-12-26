@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Geist, Martian_Mono } from 'next/font/google'
 
+import { Analytics } from '@/components/site/analytics'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
 import { siteDescription, siteTitle, siteUrl } from '@/lib/content'
@@ -85,6 +86,7 @@ export default function RootLayout({
                     {children}
                 </main>
                 <SiteFooter />
+                <Analytics />
             </body>
         </html>
     )

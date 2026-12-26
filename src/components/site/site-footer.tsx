@@ -1,5 +1,6 @@
 import { ContactIcon, type ContactKind } from '@/components/contact-icon'
 import { ResumeLink } from '@/components/resume-link'
+import { track, trackEvent } from '@/lib/analytics'
 import { siteProfile } from '@/lib/content'
 
 export function SiteFooter() {
@@ -20,6 +21,7 @@ export function SiteFooter() {
                     <a
                         href={`mailto:${contact.email}`}
                         className="flex items-center gap-2.5 text-base text-fg transition-colors hover:text-accent"
+                        {...track(trackEvent.email, { place: 'footer' })}
                     >
                         <ContactIcon kind="email" />
                         {contact.email}
@@ -32,10 +34,19 @@ export function SiteFooter() {
                     <ExternalLink kind="linkedin" href={contact.linkedin}>
                         LinkedIn
                     </ExternalLink>
-                    <ExternalLink kind="whatsapp" href={contact.whatsapp}>
+                    <ExternalLink
+                        kind="whatsapp"
+                        href={contact.whatsapp}
+                        tracking={track(trackEvent.whatsapp, {
+                            place: 'footer',
+                        })}
+                    >
                         WhatsApp
                     </ExternalLink>
-                    <ResumeLink className="min-h-11 transition-colors hover:text-accent [&>svg]:size-3.5">
+                    <ResumeLink
+                        place="footer"
+                        className="min-h-11 transition-colors hover:text-accent [&>svg]:size-3.5"
+                    >
                         Resume
                     </ResumeLink>
                 </div>
@@ -50,10 +61,12 @@ export function SiteFooter() {
 function ExternalLink({
     kind,
     href,
+    tracking,
     children,
 }: {
     kind: ContactKind
     href: string
+    tracking?: Record<string, string>
     children: React.ReactNode
 }) {
     return (
@@ -62,6 +75,7 @@ function ExternalLink({
             target="_blank"
             rel="noreferrer"
             className="flex min-h-11 items-center gap-2 transition-colors hover:text-accent"
+            {...tracking}
         >
             <ContactIcon kind={kind} className="size-3.5" />
             {children}

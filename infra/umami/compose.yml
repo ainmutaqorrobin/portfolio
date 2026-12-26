@@ -1,0 +1,46 @@
+# Self-hosted Umami analytics for the portfolio.
+# Copy this folder to the VPS, create .env from .env.example, then run:
+#   docker compose up -d
+services:
+    umami:
+        image: ghcr.io/umami-software/umami:latest
+        container_name: umami-app
+        init: true
+        restart: unless-stopped
+        # Loopback only, so the reverse proxy in front of the VPS is the way in.
+        ports:
+            - '127.0.0.1:${UMAMI_PORT:-3001}:3000'
+        environment:
+            DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/umami
+            APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
+        depends_on:
+            db:
+                condition: service_healthy
+        healthcheck:
+            test: ['CMD-SHELL', 'curl http://localhost:3000/api/heartbeat']
+            interval: 5s
+            timeout: 5s
+            retries: 5
+
+    db:
+        image: postgres:15-alpine
+        container_name: umami-db
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: umami
+            POSTGRES_USER: umami
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+        volumes:
+            - umami-db-data:/var/lib/postgresql/data
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 5
+
+volumes:
+    umami-db-data:

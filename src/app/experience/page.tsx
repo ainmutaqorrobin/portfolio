@@ -43,7 +43,7 @@ export default function ExperiencePage() {
                     className="reveal flex flex-wrap items-center gap-x-5 gap-y-3"
                     style={reveal(3)}
                 >
-                    <ResumeLink className={buttonPrimary}>
+                    <ResumeLink className={buttonPrimary} place="experience">
                         Download resume (PDF, {siteProfile.resume.pages} pages)
                     </ResumeLink>
                 </div>

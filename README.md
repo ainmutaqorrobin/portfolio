@@ -114,6 +114,29 @@ The workflow in `.github/workflows/ci-cd.yml` does this on every push to `main`:
 6. pull the latest image
 7. restart the container with Docker Compose
 
+## Pull Request Checks
+
+`.github/workflows/pr-checks.yml` runs on every pull request to `main`. It never deploys.
+
+1. run tests
+2. build the Next.js app
+3. run Lighthouse three times on the home page with phone settings
+
+The limits live in `lighthouserc.cjs`. A pull request fails when the home page has:
+
+- a Largest Contentful Paint over 2.5 seconds
+- a layout shift (CLS) over 0.1
+- more than 30 kB of JavaScript above what `main` shipped when the limit was set
+
+Run the same check on your machine:
+
+```bash
+npm run build
+npm run lighthouse
+```
+
+Reports are written to `.lighthouseci/`, which is ignored by git. In CI they are attached to the workflow run as the `lighthouse-reports` artifact.
+
 ## Prerequisites For VPS Deployment
 
 Prepare these before enabling deployment:
@@ -158,6 +181,41 @@ Notes:
 - `VPS_SSH_PRIVATE_KEY` should contain the private key that matches the public key already added to `~/.ssh/authorized_keys` on the VPS.
 - `VPS_APP_DIR` should be the directory containing `compose.yml` on the server.
 
+## Analytics (Umami)
+
+The site can report visits and five actions to a self-hosted [Umami](https://umami.is). Umami sets no cookies, so there is no consent banner. Until it is configured the site ships without analytics.
+
+One-time setup on the VPS:
+
+1. Copy `infra/umami/` to the server, for example to `/opt/umami`.
+2. Create `.env` from `.env.example` and fill in both secrets. The file says how to generate them.
+3. Start it:
+
+```bash
+docker compose up -d
+```
+
+4. Umami now listens on `127.0.0.1:3001`. Point a subdomain at that port with whatever fronts the VPS, for example an nginx server block that proxies to `http://127.0.0.1:3001`, or a Cloudflare Tunnel hostname.
+5. Open the subdomain and sign in with `admin` and `umami`. Change the password straight away.
+6. Under Settings, Websites, add this site with its domain and copy the website ID.
+7. Put the tracker URL (`https://<subdomain>/script.js`) and the website ID into `src/lib/analytics.ts`, then commit and merge.
+
+What is counted, besides page views:
+
+| Action           | When                                                             |
+| ---------------- | ---------------------------------------------------------------- |
+| Start a project  | a click on any "Start a project" button                          |
+| WhatsApp message | a click that opens WhatsApp, with the written message or without |
+| Email click      | a click on an email link                                         |
+| Resume download  | a click on a résumé link                                         |
+| Demo link click  | a click through to a project's live site                         |
+
+Each action also records where on the site it happened. A click that opens WhatsApp or an email app is counted. Whether the visitor then sends the message cannot be seen.
+
+To count a new element, spread `track()` from `src/lib/analytics.ts` onto it. Only the hostnames in `analytics.domains` report, so local and CI builds stay out of the numbers.
+
+If the VPS is short on memory, Umami Cloud works the same way. Use its tracker URL and website ID in the same file.
+
 ## Recommended Next Steps
 
 1. Update your portfolio content.
@@ -170,5 +228,4 @@ Notes:
 
 ## Optional Improvements
 
-- Add analytics
 - Add a contact form backed by an API route or external service
