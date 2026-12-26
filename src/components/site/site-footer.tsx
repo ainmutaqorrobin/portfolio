@@ -1,5 +1,6 @@
 import { ContactIcon, type ContactKind } from '@/components/contact-icon'
 import { ResumeLink } from '@/components/resume-link'
+import { NavLink } from '@/components/site/nav-link'
 import { track, trackEvent } from '@/lib/analytics'
 import { siteProfile } from '@/lib/content'
 
@@ -50,9 +51,18 @@ export function SiteFooter() {
                         Resume
                     </ResumeLink>
                 </div>
-                <span className="md:col-span-2">
-                    © {new Date().getFullYear()} Ain Mutaqorrobin · Kuala Lumpur
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 md:col-span-2">
+                    <span>
+                        © {new Date().getFullYear()} Ain Mutaqorrobin · Kuala
+                        Lumpur
+                    </span>
+                    <NavLink
+                        href="/experience"
+                        className="flex min-h-11 items-center transition-colors hover:text-accent"
+                    >
+                        Experience and education →
+                    </NavLink>
+                </div>
             </div>
         </footer>
     )

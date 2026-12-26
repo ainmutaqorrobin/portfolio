@@ -21,7 +21,6 @@ test('projects.json contains the required project fields', () => {
         assert.match(project.slug, /^[a-z0-9-]+$/, `bad slug: ${project.slug}`)
         assert.equal(typeof project.name, 'string')
         assert.equal(typeof project.date, 'string')
-        assert.equal(typeof project.featured, 'boolean')
         assert.equal(typeof project.tagline, 'string')
         assert.ok(Array.isArray(project.stack), 'stack must be an array')
         assert.ok(
@@ -113,6 +112,64 @@ test('case studies have every section the page renders', () => {
         assert.ok(flow.states.length > 0, where('no flow states'))
         assert.equal(new Set(flow.states).size, flow.states.length)
         assert.ok(flow.steps.length > 0, where('no flow steps'))
+    }
+})
+
+test('client-facing projects have a plain-language block and a live site', () => {
+    const clientFacing = projects.filter((p) => p.plain)
+    assert.ok(
+        clientFacing.length > 0,
+        'the home page needs at least one project with a plain block'
+    )
+    for (const project of clientFacing) {
+        const where = (key) => `${project.slug}: plain.${key}`
+        for (const key of ['summary', 'what', 'who', 'did']) {
+            assert.equal(typeof project.plain[key], 'string', where(key))
+            assert.ok(project.plain[key].length > 0, where(key))
+        }
+        assert.match(
+            project.hostedLink,
+            /^https:\/\//,
+            `${project.slug} needs a live site for its "Try it" button`
+        )
+        assert.ok(project.image, `${project.slug} needs a screenshot`)
+    }
+})
+
+test('the home page copy is all there', () => {
+    for (const key of ['city', 'headline', 'tagline', 'status']) {
+        assert.equal(typeof profile[key], 'string', key)
+        assert.ok(profile[key].length > 0, key)
+    }
+    assert.equal(typeof profile.dayJob.note, 'string')
+    assert.ok(profile.dayJob.lines.length > 0, 'dayJob has no lines')
+    for (const line of profile.dayJob.lines) {
+        assert.equal(typeof line, 'string')
+    }
+})
+
+test('the portraits exist in public/', () => {
+    for (const key of ['tall', 'square']) {
+        const image = profile.portrait[key]
+        const file = path.resolve(process.cwd(), 'public', `.${image}`)
+        assert.ok(fs.existsSync(file), `missing portrait: ${image}`)
+    }
+})
+
+// Shell commands may need a semicolon, so `deploy` steps are left out.
+const copyStrings = (value, key = '') => {
+    if (key === 'deploy') return []
+    if (typeof value === 'string') return [value]
+    if (Array.isArray(value)) return value.flatMap((item) => copyStrings(item))
+    if (value && typeof value === 'object') {
+        return Object.entries(value).flatMap(([k, v]) => copyStrings(v, k))
+    }
+    return []
+}
+
+test('copy avoids em dashes and semicolons', () => {
+    for (const text of [...copyStrings(profile), ...copyStrings(projects)]) {
+        assert.doesNotMatch(text, /[—;]/, `reword: ${text.slice(0, 80)}`)
     }
 })
 

@@ -3,7 +3,6 @@
         "slug": "book-review-platform",
         "name": "Book Review Platform",
         "date": "2025",
-        "featured": true,
         "stack": [
             "Next.js",
             "Express",
@@ -18,6 +17,12 @@
         "githubRepo": "https://github.com/ainmutaqorrobin/book-review-platform",
         "hostedLink": "https://book-review.mutaqorrobin.online",
         "image": "/work/book-review.png",
+        "plain": {
+            "summary": "A book review site where every review gets a summary, a mood and topic tags written for it automatically.",
+            "what": "Readers post reviews of books. Each review is saved the moment it is sent. A few seconds later the site adds a short summary, the overall mood and topic tags by itself.",
+            "who": "Any business that collects reviews, feedback or support messages and wants them summarised and sorted without someone reading every one.",
+            "did": "All of it: the website, the server and database, the AI step that runs in the background, and the hosting."
+        },
         "tagline": "Reviews save instantly, and a BullMQ worker adds AI summaries, sentiment and tags in the background.",
         "summary": [
             "A full-stack book review platform where reviews save instantly while AI enrichment happens asynchronously, so the user never waits on a model call.",
@@ -226,9 +231,8 @@
     },
     {
         "slug": "ai-notes",
-        "name": "AI-Powered Notes with RAG",
+        "name": "AI Notes",
         "date": "2025",
-        "featured": false,
         "stack": [
             "Next.js",
             "Convex",
@@ -242,16 +246,23 @@
         "githubRepo": "https://github.com/ainmutaqorrobin/AI-notes",
         "hostedLink": "https://ai-notes-vert.vercel.app/",
         "image": "/work/ai-notes.png",
+        "plain": {
+            "summary": "A notes app that answers questions from your own notes and shows which notes it used.",
+            "what": "You write notes as usual. Then you ask a question in plain words and get an answer taken from your own notes, with links to the notes it came from. If nothing matches, it says so instead of guessing.",
+            "who": "Anyone with more notes than they can reread. The same idea works for a company's manuals, policies or support articles.",
+            "did": "All of it: the app, the sign-in, the search that finds the right notes, and the AI answers.",
+            "tryNote": "You need a free account to write notes."
+        },
         "tagline": "Create notes, then ask questions about them through retrieval-augmented generation with OpenAI, with real-time sync on Convex.",
         "summary": [
-            "Note AI is an intelligent note-taking application powered by AI, with real-time sync backed by Convex.",
+            "AI Notes is an intelligent note-taking application powered by AI, with real-time sync backed by Convex.",
             "It lets users create and manage notes, then ask questions about them using retrieval-augmented generation with OpenAI."
         ],
         "caseStudy": {
             "headline": "Ask your notes, not the internet.",
             "problem": [
                 "Notes pile up faster than anyone rereads them, and keyword search only finds what you remember wording exactly.",
-                "Note AI embeds every note the moment it's saved, so you can ask a question in plain language and get an answer from your own notes. Each answer links back to the notes it came from, and when nothing matches it simply says it can't find that."
+                "AI Notes embeds every note the moment it's saved, so you can ask a question in plain language and get an answer from your own notes. Each answer links back to the notes it came from, and when nothing matches it simply says it can't find that."
             ],
             "stackGroups": [
                 {
@@ -434,7 +445,6 @@
         "slug": "bunship",
         "name": "bunship",
         "date": "2026",
-        "featured": true,
         "stack": [
             "Bun",
             "TypeScript",
@@ -448,6 +458,7 @@
         "githubRepo": "https://github.com/ainmutaqorrobin/bunship",
         "hostedLink": "https://www.npmjs.com/package/create-bunship",
         "command": "bun create bunship",
+        "note": "845 downloads on npm in the 30 days to 25 Dec 2026.",
         "tagline": "Scaffolds production-ready Bun monorepos using each framework's official scaffolder.",
         "summary": [
             "A CLI that scaffolds production-ready Bun monorepos by orchestrating each framework's official scaffolder non-interactively, so generated code always matches upstream instead of drifting from a hand-maintained template.",
@@ -687,7 +698,6 @@
         "slug": "appctl",
         "name": "appctl",
         "date": "2026",
-        "featured": true,
         "stack": ["Bash", "Nginx", "Docker", "Let's Encrypt"],
         "status": "live",
         "githubRepo": "https://github.com/ainmutaqorrobin/appctl",
@@ -904,7 +914,6 @@
         "slug": "ticketing-app",
         "name": "Ticketing App",
         "date": "2025",
-        "featured": false,
         "stack": [
             "Next.js",
             "Node.js",
@@ -1158,7 +1167,6 @@
         "slug": "devops-capstone",
         "name": "DevOps Capstone (AWS)",
         "date": "2026",
-        "featured": false,
         "stack": [
             "Terraform",
             "Ansible",

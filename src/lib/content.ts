@@ -2,9 +2,10 @@ import profile from '@/data/profile.json'
 import projects from '@/data/projects.json'
 
 export const siteUrl = 'https://mutaqorrobin.online'
-export const siteTitle = 'Ain Mutaqorrobin | Software Engineer'
+export const siteTitle =
+    'Ain Mutaqorrobin | Software Engineer for web and mobile apps'
 export const siteDescription =
-    'Ain Mutaqorrobin is a software engineer in Kuala Lumpur who builds web and mobile apps end to end, from the interface to the APIs and deployment behind it.'
+    'Software engineer in Kuala Lumpur. I build web and mobile apps for businesses and take them all the way: the screens, the system behind them, and the launch.'
 
 export type ProjectStatus = 'development' | 'deprecated' | 'live'
 
@@ -70,11 +71,25 @@ export type CaseStudy = {
     lessons: string[]
 }
 
+/**
+ * The plain-language side of a project, written for a client who is not an
+ * engineer. A project that has one is client-facing: it is shown first, with
+ * a "Try it" button, and its engineering detail moves lower on its page.
+ */
+export type PlainProject = {
+    /** One line for cards. */
+    summary: string
+    what: string
+    who: string
+    did: string
+    /** Anything a visitor should know before clicking "Try it". */
+    tryNote?: string
+}
+
 export type Project = {
     slug: string
     name: string
     date: string
-    featured: boolean
     stack: string[]
     status: ProjectStatus
     githubRepo: string
@@ -85,8 +100,14 @@ export type Project = {
     image?: string
     /** The one-liner that runs the project, shown for CLIs and infra. */
     command?: string
+    /** One checkable fact for technical readers, e.g. a download count. */
+    note?: string
+    plain?: PlainProject
     caseStudy?: CaseStudy
 }
+
+/** A client-facing project: it has a plain block, a screenshot and a live site. */
+export type ClientProject = Project & { plain: PlainProject; image: string }
 
 export type WorkExperience = {
     company: string
@@ -101,10 +122,16 @@ export type WorkExperience = {
 export type Profile = {
     name: string
     role: string
+    /** Short form of `location` for the hero label. */
+    city: string
     location: string
     timezone: string
+    /** The offer, in the biggest type on the home page. */
+    headline: string
+    /** The sentence under the headline. */
     tagline: string
-    heroSummary: string
+    /** The availability badge, e.g. "Available for projects". */
+    status: string
     availability: string
     contact: {
         email: string
@@ -118,6 +145,13 @@ export type Profile = {
     about: string[]
     principles: { title: string; body: string }[]
     learning: string[]
+    /**
+     * The current job in plain words for the home page. The technical wording
+     * of the same work lives in `workExperience[0].highlights`.
+     */
+    dayJob: { note: string; lines: string[] }
+    /** Photos of Ain in public/: 4:5 for About, square for Contact. */
+    portrait: { tall: string; square: string }
     workExperience: WorkExperience[]
     education: { title: string; school: string; period: string; note: string }[]
     /** Each links to the issuer's public verification page. */
@@ -134,6 +168,17 @@ export function getProject(slug: string) {
 
 export const caseStudyProjects = siteProjects.filter(
     (project) => project.caseStudy
+)
+
+/** Live apps a client can open and try, shown first. */
+export const clientProjects = siteProjects.filter(
+    (project): project is ClientProject =>
+        Boolean(project.plain && project.image)
+)
+
+/** CLIs and infrastructure, written up for engineers. */
+export const engineeringProjects = siteProjects.filter(
+    (project) => !project.plain
 )
 
 export const statusLabel: Record<ProjectStatus, string> = {

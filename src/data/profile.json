@@ -1,10 +1,12 @@
 {
     "name": "Ain Mutaqorrobin",
     "role": "Software Engineer",
+    "city": "Kuala Lumpur",
     "location": "Bangsar, Kuala Lumpur",
     "timezone": "UTC+8",
-    "tagline": "I build web and mobile apps end to end: the screens people use, the APIs behind them, and the pipelines that ship them.",
-    "heroSummary": "Software engineer with around three years of experience building web and mobile products, currently leading a cross-platform mobile team shipping React Native (Expo) apps to Google Play and the App Store. Hands-on production experience with React Native, Next.js, TypeScript, NestJS, and PostgreSQL, along with AWS infrastructure (EC2, RDS, S3, ALB, IAM) managed with Terraform and release automation through EAS CI/CD.",
+    "headline": "One engineer for your whole app.",
+    "tagline": "I build web and mobile apps for businesses and take them all the way: the screens, the system behind them, and the launch.",
+    "status": "Available for projects",
     "availability": "Open to freelance projects, software roles, and technical collaborations.",
     "contact": {
         "email": "ainmutaqorrobin@gmail.com",
@@ -33,6 +35,16 @@
         }
     ],
     "learning": ["Kubernetes", "Microservices", "DevOps"],
+    "dayJob": {
+        "note": "Full time, I build and run live products as part of a team. The products are not mine to name, so here is what I did on them.",
+        "lines": [
+            "Lead the mobile team on an iPhone and Android marketplace app with more than 100 screens, and built the release process behind it: 28 versions sent to testers in six months.",
+            "Built the government ID check (Singpass) and led the rebuild of the identity check inside the app.",
+            "Run the servers on AWS, and moved the live system between two accounts using scripts I wrote.",
+            "Built the staff admin site and the referral rewards system, including its payout statements.",
+            "On a second product, built the scheduling board that stops two companies booking the same person, and an ID-card reader that works in the browser."
+        ]
+    },
     "workExperience": [
         {
             "company": "Studio20",
@@ -187,7 +199,8 @@
         ],
         "APIs & tools": [
             "REST",
-            "Singpass",
+            "OAuth 2.0 (FAPI 2.0)",
+            "Singpass (MyInfo API)",
             "Tencent Cloud eKYC",
             "Postman",
             "Axios",
@@ -196,11 +209,29 @@
             "BullMQ",
             "Cloudinary"
         ],
-        "AI": ["OpenAI API", "Vercel AI SDK", "Mastra AI", "RAG"],
-        "Testing & version control": ["Jest", "Git", "GitHub", "GitLab"]
+        "AI": [
+            "OpenAI API",
+            "Vercel AI SDK",
+            "Mastra AI",
+            "RAG",
+            "Claude Code plugins",
+            "Agent skills"
+        ],
+        "Testing & version control": [
+            "Jest",
+            "Playwright",
+            "Git",
+            "GitHub",
+            "GitLab",
+            "VS Code"
+        ]
     },
     "resume": {
         "pdf": "/resume/Ain-Mutaqorrobin-Resume.pdf",
         "pages": 2
+    },
+    "portrait": {
+        "tall": "/portrait.jpg",
+        "square": "/portrait-square.jpg"
     }
 }

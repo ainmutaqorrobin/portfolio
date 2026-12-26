@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
+import { NavLink } from '@/components/site/nav-link'
 import { PageTransition } from '@/components/site/page-transition'
 import {
     Eyebrow,
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
 }
 
 export default function AboutPage() {
-    const { about, principles, skills, learning, location } = siteProfile
+    const { name, about, principles, skills, learning, location, portrait } =
+        siteProfile
 
     return (
         <PageTransition>
@@ -40,22 +42,31 @@ export default function AboutPage() {
                             <p key={paragraph}>{paragraph}</p>
                         ))}
                     </div>
+                    <NavLink
+                        href="/experience"
+                        className="reveal flex min-h-11 items-center self-start font-mono text-[13px] text-accent"
+                        style={reveal(3)}
+                    >
+                        Work history, education and résumé →
+                    </NavLink>
                 </div>
                 <figure
                     className="reveal flex flex-[2_1_300px] flex-col gap-2.5"
                     style={reveal(3)}
                 >
-                    <div className="relative h-[460px] overflow-hidden border border-line bg-ink-2">
+                    {/* The portrait is 4:5 and is shown whole, so nothing is cropped. */}
+                    <div className="relative aspect-4/5 overflow-hidden border border-line bg-ink-2">
                         <Image
-                            src="/Myself-v2.png"
-                            alt="Ain Mutaqorrobin in a baju Melayu, raising one hand toward the camera"
+                            src={portrait.tall}
+                            alt={`Portrait of ${name}`}
                             fill
+                            priority
                             sizes="(min-width: 1024px) 420px, 100vw"
                             className="object-cover object-top contrast-110 grayscale"
                         />
                     </div>
                     <figcaption className="font-mono text-xs text-faint">
-                        ain.png · {location}
+                        {name} · {location}
                     </figcaption>
                 </figure>
             </section>

@@ -3,7 +3,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 
 import { ContactIcon, type ContactKind } from '@/components/contact-icon'
-import { ResumeLink } from '@/components/resume-link'
 import { NavLink } from '@/components/site/nav-link'
 import { buttonPrimary } from '@/components/ui'
 import { track, trackEvent } from '@/lib/analytics'
@@ -193,12 +192,14 @@ export function MobileMenu({
                     className="menu-item flex flex-col gap-5"
                     style={{ '--i': navItems.length } as CSSProperties}
                 >
-                    <ResumeLink
-                        place="menu"
+                    <NavLink
+                        href="/contact"
+                        onClick={onClose}
                         className={cn(buttonPrimary, 'justify-center')}
+                        {...track(trackEvent.startProject, { place: 'menu' })}
                     >
-                        Download resume
-                    </ResumeLink>
+                        Start a project
+                    </NavLink>
                     <ul className="grid grid-cols-4 gap-2">
                         {contactLinks().map((link) => (
                             <li key={link.kind}>
@@ -230,8 +231,10 @@ export function MobileMenu({
                     className="menu-item mt-auto font-mono text-xs text-faint"
                     style={{ '--i': navItems.length + 1 } as CSSProperties}
                 >
-                    <span className="text-ok">●</span> Open to work ·{' '}
-                    {siteProfile.location}
+                    <span aria-hidden className="text-ok">
+                        ●
+                    </span>{' '}
+                    {siteProfile.status} · {siteProfile.location}
                 </p>
             </div>
         </div>
