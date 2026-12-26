@@ -1,3 +1,4 @@
+import { LayerStack } from '@/components/home/layer-stack'
 import { HowItWorks } from '@/components/services/how-it-works'
 import { ServiceCards } from '@/components/services/service-cards'
 import { NavLink } from '@/components/site/nav-link'
@@ -61,53 +62,63 @@ export default function HomePage() {
 
             {/*
               The offer is the biggest thing on the page. The name sits in the
-              label above it, and again in the header.
+              label above it, and again in the header. The drawing beside it
+              says the same thing as a picture: on wide screens it sits to the
+              right, on phones under the buttons.
             */}
-            <section className="flex flex-col gap-7 pt-[clamp(48px,9vw,104px)] pb-16">
-                <p
-                    className="reveal flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[13px] text-dim"
-                    style={reveal(0)}
-                >
-                    <span>{name}</span>
-                    <span aria-hidden className="text-faint">
-                        ·
-                    </span>
-                    <span>{role}</span>
-                    {/* The city is dropped on phones, where the line would wrap. */}
-                    <span aria-hidden className="text-faint max-sm:hidden">
-                        ·
-                    </span>
-                    <span className="max-sm:hidden">{city}</span>
-                    <span className="text-accent sm:ml-3">
-                        <span aria-hidden>● </span>
-                        {status}
-                    </span>
-                </p>
-                <h1
-                    className="reveal max-w-[15ch] font-mono text-[clamp(38px,10.2vw,76px)] leading-[1.02] font-extrabold tracking-[-0.05em] text-balance"
-                    style={reveal(1)}
-                >
-                    {headline}
-                    <Cursor />
-                </h1>
-                <p
-                    className="reveal max-w-2xl text-[clamp(18px,2.2vw,23px)] leading-snug text-body"
-                    style={reveal(2)}
-                >
-                    {tagline}
-                </p>
-                <div className="reveal flex flex-wrap gap-3" style={reveal(3)}>
-                    <NavLink
-                        href="/contact"
-                        className={buttonPrimary}
-                        {...track(trackEvent.startProject, { place: 'hero' })}
+            <section className="grid items-center gap-x-10 gap-y-12 pt-[clamp(48px,9vw,104px)] pb-16 lg:grid-cols-[minmax(0,1fr)_auto]">
+                <div className="flex flex-col gap-7">
+                    <p
+                        className="reveal flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[13px] text-dim"
+                        style={reveal(0)}
                     >
-                        Start a project
-                    </NavLink>
-                    <NavLink href="/work" className={buttonGhost}>
-                        See the work
-                    </NavLink>
+                        <span>{name}</span>
+                        <span aria-hidden className="text-faint">
+                            ·
+                        </span>
+                        <span>{role}</span>
+                        {/* The city is dropped on phones, where the line would wrap. */}
+                        <span aria-hidden className="text-faint max-sm:hidden">
+                            ·
+                        </span>
+                        <span className="max-sm:hidden">{city}</span>
+                        <span className="text-accent">
+                            <span aria-hidden>● </span>
+                            {status}
+                        </span>
+                    </p>
+                    <h1
+                        className="reveal max-w-[15ch] font-mono text-[clamp(38px,10.2vw,76px)] leading-[1.02] font-extrabold tracking-[-0.05em] text-balance lg:text-[58px] xl:text-[64px]"
+                        style={reveal(1)}
+                    >
+                        {headline}
+                        <Cursor />
+                    </h1>
+                    <p
+                        className="reveal max-w-2xl text-[clamp(18px,2.2vw,23px)] leading-snug text-body lg:text-[21px]"
+                        style={reveal(2)}
+                    >
+                        {tagline}
+                    </p>
+                    <div
+                        className="reveal flex flex-wrap gap-3"
+                        style={reveal(3)}
+                    >
+                        <NavLink
+                            href="/contact"
+                            className={buttonPrimary}
+                            {...track(trackEvent.startProject, {
+                                place: 'hero',
+                            })}
+                        >
+                            Start a project
+                        </NavLink>
+                        <NavLink href="/work" className={buttonGhost}>
+                            See the work
+                        </NavLink>
+                    </div>
                 </div>
+                <LayerStack />
             </section>
 
             <section

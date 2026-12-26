@@ -35,6 +35,28 @@
         }
     ],
     "learning": ["Kubernetes", "Microservices", "DevOps"],
+    "layers": [
+        {
+            "name": "Screens",
+            "line": "What your customers use, on iPhone, Android and the web.",
+            "tag": "React Native, Next.js"
+        },
+        {
+            "name": "Logic",
+            "line": "The rules of your business: accounts, permissions, bookings.",
+            "tag": "NestJS"
+        },
+        {
+            "name": "Data",
+            "line": "Your records, stored safely and backed up.",
+            "tag": "PostgreSQL"
+        },
+        {
+            "name": "Launch",
+            "line": "Servers, releases and monitoring, so it stays up.",
+            "tag": "AWS, Docker, CI/CD"
+        }
+    ],
     "dayJob": {
         "note": "Full time, I build and run live products as part of a team. The products are not mine to name, so here is what I did on them.",
         "lines": [

@@ -120,6 +120,15 @@ export type WorkExperience = {
     highlights: string[]
 }
 
+/** One layer of an app, as drawn in the home page hero. */
+export type AppLayer = {
+    name: string
+    /** What the layer is, for someone who is not an engineer. */
+    line: string
+    /** What it is built with, for someone who is. */
+    tag: string
+}
+
 export type Profile = {
     name: string
     role: string
@@ -146,6 +155,8 @@ export type Profile = {
     about: string[]
     principles: { title: string; body: string }[]
     learning: string[]
+    /** The four layers of an app in the hero drawing, top first. */
+    layers: AppLayer[]
     /**
      * The current job in plain words for the home page. The technical wording
      * of the same work lives in `workExperience[0].highlights`.

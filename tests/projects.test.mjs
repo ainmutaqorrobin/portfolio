@@ -142,6 +142,17 @@ test('the home page copy is all there', () => {
         assert.equal(typeof profile[key], 'string', key)
         assert.ok(profile[key].length > 0, key)
     }
+    assert.equal(
+        profile.layers.length,
+        4,
+        'the hero drawing is made of four slabs'
+    )
+    for (const layer of profile.layers) {
+        for (const key of ['name', 'line', 'tag']) {
+            assert.equal(typeof layer[key], 'string', `layer.${key}`)
+            assert.ok(layer[key].length > 0, `layer.${key}`)
+        }
+    }
     assert.equal(typeof profile.dayJob.note, 'string')
     assert.ok(profile.dayJob.lines.length > 0, 'dayJob has no lines')
     for (const line of profile.dayJob.lines) {
