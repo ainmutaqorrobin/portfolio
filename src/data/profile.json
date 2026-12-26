@@ -50,11 +50,11 @@
                 "terraform"
             ],
             "highlights": [
-                "Lead the mobile development team building cross-platform Android and iOS applications with React Native and Expo.",
-                "Built a CI/CD pipeline on EAS (Expo Application Services) that automates builds and submission to the Google Play Store and Apple App Store.",
-                "Integrated third-party identity services, including Singpass (MyInfo API) for government-verified user data and Tencent Cloud eKYC for identity verification.",
-                "Manage production infrastructure on AWS (EC2, RDS, S3, ALB, IAM), provisioned and maintained with Terraform.",
-                "Develop backend services with NestJS and PostgreSQL, including scheduled cron jobs, and maintain containerized environments for repeatable deployments."
+                "Lead the mobile team on an iOS and Android marketplace app (React Native, Expo, 100+ screens). Built its EAS release pipeline: one git tag builds, signs and submits both apps to TestFlight and Google Play testing, with 28 versions released in six months.",
+                "Built Singpass MyInfo v5 identity verification (FAPI 2.0 with PKCE, PAR and DPoP) and led the rebuild of in-app eKYC (Tencent Cloud) from a hosted web flow to native capture.",
+                "Run AWS infrastructure (Terraform) and delivery: wrote 17 of the 22 CI/CD workflows, built health-checked deploys, and scripted the live environment's move between two AWS accounts.",
+                "Built the staff admin console (Next.js, 20+ screens, role-based permissions enforced on the API and tested end to end), a referral rewards engine with quarterly payout statements, and a transactional outbox so contract events are never lost or applied twice (NestJS, PostgreSQL).",
+                "On a second, multi-tenant product, built a scheduling board with cross-company double-booking checks on PostgreSQL row-level security, and an in-browser ID-card reader (WebAssembly OCR)."
             ]
         },
         {
