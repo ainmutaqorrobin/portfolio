@@ -1,21 +1,28 @@
 # Ain Mutaqorrobin — Portfolio
 
-A multi-page portfolio with a monospace, terminal-inspired look and plain-language copy (no `cat`/`cd`/`ls`-style labels — the design keeps the aesthetic, not the jargon):
+A multi-page portfolio that sells project work to business owners first and keeps the engineering detail one click away. It has a monospace, terminal-inspired look and plain-language copy (no `cat`/`cd`/`ls`-style labels: the design keeps the aesthetic, not the jargon):
 
-- pages: `/` (home), `/work`, `/work/[slug]` (one detail page per project), `/experience`, `/about`, `/contact`
+- pages: `/` (home), `/services`, `/work`, `/work/[slug]` (one detail page per project), `/experience`, `/about`, `/contact`
+- the home page leads with the offer, beside a drawing of an app as four layers (screens, logic, data, launch) built with CSS 3D transforms and plain HTML, with no 3D library. It pulls apart on scroll, each layer explains itself on hover, focus or tap, and it holds still for visitors who ask for reduced motion
+- a Services page with four services, each with proof, what every project includes, and how a project runs
+- a Contact page where three quick questions compose a ready-to-send WhatsApp message or email. Nothing is stored
 - animated route changes using React's `<ViewTransition>`: pages slide in the direction of travel, the header's breadcrumb types itself out, and a project screenshot morphs from the work list into its detail page
 - each project's architecture is drawn as a real SVG diagram (`src/components/work/architecture-diagram.tsx`), not a generic stack list
-- a downloadable résumé (`public/resume/`), linked from the home hero, the experience page, the contact page, and the footer
-- all content in `src/data/profile.json` and `src/data/projects.json`
+- a downloadable résumé (`public/resume/`), linked from the experience page, the contact page, and the footer
+- all content in `src/data/profile.json`, `src/data/projects.json` and `src/data/services.json`
+- share images drawn from that content with `npm run og`
 - Docker packaging for production deployment
 - GitHub Actions CI/CD that tests, builds, pushes an image to Docker Hub, then deploys to your VPS over SSH
 
 ## Files You Will Edit Most
 
-- `src/data/profile.json`: name, pitch, about text, principles, work history, education, certifications (each with a verification `url`), skills, contact info, and the `resume` file paths
-- `src/data/projects.json`: projects. Give a project a `caseStudy` object (problem, `diagram`, decisions, deploy steps) to flesh out its `/work/<slug>` page
+- `src/data/profile.json`: name, the home page headline and pitch, the four layers of the hero drawing, about text, principles, work history, education, certifications (each with a verification `url`), skills, contact info, and the `resume` and `portrait` file paths
+- `src/data/projects.json`: projects. Give a project a `caseStudy` object (problem, `diagram`, decisions, deploy steps) to flesh out its `/work/<slug>` page, and a `plain` block to list it first in plain language with a "Try it" button
+- `src/data/services.json`: the services, what every project includes, and the steps of how a project runs
 - `public/work/`: real screenshots referenced by a project's `image`
 - `public/resume/`: the downloadable résumé PDF
+- `public/portrait.jpg` and `public/portrait-square.jpg`: the photo on About and Contact. Replace them under the same names
+- `public/og-image.png` and `public/og-services.png`: the share images. Do not edit them by hand: run `npm run build` and then `npm run og` after the name, role, headline, tagline or a service title changes
 - `src/app/globals.css`: colour tokens, page transitions, and entrance animations
 
 ## Page Transitions
@@ -81,6 +88,7 @@ Update your portfolio content inside:
 
 - `src/data/profile.json`
 - `src/data/projects.json`
+- `src/data/services.json`
 
 Recommended project status values:
 
