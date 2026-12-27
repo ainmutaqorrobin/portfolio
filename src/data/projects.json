@@ -1486,11 +1486,6 @@
                     },
                     {
                         "from": "monitoring",
-                        "to": "web",
-                        "label": "scrape :9100"
-                    },
-                    {
-                        "from": "monitoring",
                         "to": "nat",
                         "label": "egress"
                     }
@@ -1528,7 +1523,7 @@
             "headline": "Three servers, two subnets, zero clicks in the console.",
             "problem": [
                 "The bootcamp's final brief was to design, provision, configure, deploy, monitor and document a complete system, and to do it reproducibly instead of clicking around the AWS console.",
-                "Terraform builds the network and servers and writes the Ansible inventory. Ansible configures every box and runs the app from ECR. Prometheus and Grafana watch the web server from the private subnet."
+                "Terraform builds the network and servers and writes the Ansible inventory. Ansible configures every box and runs the app from ECR. Prometheus and Grafana run on their own server in the private subnet."
             ],
             "stackGroups": [
                 {
@@ -1549,20 +1544,20 @@
                 }
             ],
             "flow": {
-                "title": "From nothing to monitored",
+                "title": "From nothing to running",
                 "states": [
                     "terraform apply",
                     "inventory.ini",
                     "ansible-playbook",
                     "docker run",
-                    "scraped"
+                    "monitoring up"
                 ],
                 "steps": [
                     "terraform apply builds the VPC, both subnets, the internet and NAT gateways, three Ubuntu servers and the ECR repository, with state kept in S3.",
                     "Terraform renders inventory.ini from a template with each server's IP, the SSH key and the ECR repository URI.",
                     "The playbook applies common to every host (AWS CLI, timezone, SSM agent), then docker and webapp to the web server, and docker and monitoring to the monitoring server.",
                     "The web server pulls the latest image from ECR and runs it on port 80.",
-                    "Prometheus on the private monitoring server scrapes the web server at 10.0.0.5:9100, with Grafana on top."
+                    "Prometheus and Grafana start as containers on the private monitoring server."
                 ]
             },
             "decisions": [
