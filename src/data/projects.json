@@ -1367,7 +1367,7 @@
         "tagline": "A VPC with public and private subnets: Terraform, Ansible, Docker, Prometheus + Grafana, and a Cloudflare Tunnel instead of public ingress.",
         "summary": [
             "A capstone project provisioning an AWS VPC with public and private subnets end to end: Terraform for the infrastructure, Ansible for configuration, Docker for the workload.",
-            "Prometheus and Grafana handle monitoring, a Cloudflare Tunnel provides secure access without exposing public ingress, and GitHub Actions publishes the documentation site. The AWS resources have since been torn down."
+            "Prometheus and Grafana run on a server in the private subnet, a Cloudflare Tunnel provides secure access without exposing public ingress, and GitHub Actions publishes the documentation site. The AWS resources have since been torn down."
         ],
         "caseStudy": {
             "diagram": {
