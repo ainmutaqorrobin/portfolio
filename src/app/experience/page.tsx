@@ -66,9 +66,6 @@ export default function ExperiencePage() {
                             >
                                 {job.period}
                             </span>
-                            <span className="text-xs text-faint">
-                                {job.location}
-                            </span>
                             {index === 0 ? (
                                 <span className="mt-1 self-start border border-accent px-2 py-1 text-[11px] text-accent">
                                     Current role

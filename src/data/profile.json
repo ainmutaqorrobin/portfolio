@@ -71,7 +71,6 @@
         {
             "company": "Studio20",
             "role": "Full-Stack Developer",
-            "location": "Kuala Lumpur",
             "period": "Dec 2025 - Present",
             "summary": "Leading mobile, owning backend services and the AWS footprint they run on.",
             "tags": [
@@ -94,7 +93,6 @@
         {
             "company": "Siaga Labs Sdn Bhd",
             "role": "Junior Software Developer",
-            "location": "Subang Jaya, Selangor",
             "period": "Nov 2024 - Dec 2025",
             "summary": "Built web applications using Next.js and TypeScript in a product-focused team.",
             "tags": ["next.js", "typescript", "axios", "swagger", "postman"],
@@ -107,7 +105,6 @@
         {
             "company": "Mesiniaga Berhad",
             "role": "Software Engineer (Protege)",
-            "location": "Subang Jaya, Selangor",
             "period": "Feb 2024 - Oct 2024",
             "summary": "Enterprise web applications using Angular and TypeScript.",
             "tags": ["angular", "typescript", "rest", "gitlab"],
@@ -121,7 +118,6 @@
         {
             "company": "Netizen Experience",
             "role": "Software Engineer Intern",
-            "location": "Kuala Lumpur",
             "period": "Mar 2023 - Aug 2023",
             "summary": "Internship covering web development and technical documentation.",
             "tags": ["react", "typescript", "next.js", "aws lambda"],

@@ -113,7 +113,6 @@ export type ClientProject = Project & { plain: PlainProject; image: string }
 export type WorkExperience = {
     company: string
     role: string
-    location: string
     period: string
     summary: string
     tags: string[]
