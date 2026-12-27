@@ -1403,7 +1403,7 @@
                         "id": "ecr",
                         "name": "ECR",
                         "detail": "app image · scan on push",
-                        "col": 1.5,
+                        "col": 1,
                         "row": 0,
                         "kind": "store"
                     },
@@ -1411,7 +1411,7 @@
                         "id": "cloudflare",
                         "name": "Cloudflare",
                         "detail": "DNS · Tunnel",
-                        "col": 3,
+                        "col": 2,
                         "row": 0,
                         "kind": "external"
                     },
@@ -1419,6 +1419,14 @@
                         "id": "ssm",
                         "name": "SSM",
                         "detail": "Session Manager on every instance",
+                        "col": 3,
+                        "row": 0,
+                        "kind": "external"
+                    },
+                    {
+                        "id": "computer",
+                        "name": "my computer",
+                        "detail": "runs Terraform and Ansible",
                         "col": 4,
                         "row": 0,
                         "kind": "external"
@@ -1427,7 +1435,7 @@
                         "id": "web",
                         "name": "web server",
                         "detail": "t3.micro · 10.0.0.5 · EIP · app on :80",
-                        "col": 2,
+                        "col": 1,
                         "row": 1,
                         "highlight": true
                     },
@@ -1441,8 +1449,8 @@
                     {
                         "id": "ansible",
                         "name": "ansible controller",
-                        "detail": "t3.micro · 10.0.0.135",
-                        "col": 1,
+                        "detail": "t3.micro · 10.0.0.135 · common role only",
+                        "col": 2,
                         "row": 2
                     },
                     {
@@ -1470,17 +1478,22 @@
                         "label": "DNS / tunnel"
                     },
                     {
-                        "from": "ssm",
-                        "to": "web",
-                        "label": "shell"
+                        "from": "computer",
+                        "to": "ssm",
+                        "label": "ansible"
                     },
                     {
-                        "from": "ansible",
+                        "from": "ssm",
                         "to": "web",
                         "label": "configure"
                     },
                     {
-                        "from": "ansible",
+                        "from": "ssm",
+                        "to": "ansible",
+                        "label": "configure"
+                    },
+                    {
+                        "from": "ssm",
                         "to": "monitoring",
                         "label": "configure"
                     },
@@ -1498,16 +1511,16 @@
                             "paths": [["actions", "ecr"]]
                         },
                         {
-                            "note": "Ansible sets up the web server and installs Docker.",
-                            "paths": [["ansible", "web"]]
+                            "note": "Ansible runs on my computer. It reaches the web server through Session Manager and installs Docker.",
+                            "paths": [["computer", "ssm", "web"]]
                         },
                         {
                             "note": "The web server pulls the latest image and runs it on port 80.",
                             "paths": [["ecr", "web"]]
                         },
                         {
-                            "note": "Ansible sets up Prometheus and Grafana on the private server.",
-                            "paths": [["ansible", "monitoring"]]
+                            "note": "The same way, Ansible sets up Prometheus and Grafana on the private server.",
+                            "paths": [["computer", "ssm", "monitoring"]]
                         },
                         {
                             "note": "A visitor arrives through Cloudflare.",
