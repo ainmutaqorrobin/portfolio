@@ -5,19 +5,22 @@ import { track, trackEvent } from '@/lib/analytics'
 import { clientProjects } from '@/lib/content'
 
 /**
- * The live apps a client can open, in plain language: a screenshot, one line
+ * The live projects a client can open, in plain language: a screenshot, one line
  * about what it does, and a "Try it" button. The engineering write-up is one
  * click further, on the project's own page.
+ *
+ * Laid out for three: one row on wide screens. On tablets the third card
+ * spans both columns, so no empty cell shows through as a grey block.
  */
 export function LiveProjects({ place }: { place: string }) {
     return (
-        <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
+        <ul className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
             {clientProjects.map((project) => {
                 const href = `/work/${project.slug}`
                 return (
                     <li
                         key={project.slug}
-                        className="flex flex-col gap-5 bg-ink p-6 sm:p-7"
+                        className="flex flex-col gap-5 bg-ink p-6 sm:p-7 md:max-lg:last:col-span-2"
                     >
                         {/* Same destination as the title, so keep it out of the tab order. */}
                         <NavLink
@@ -28,7 +31,7 @@ export function LiveProjects({ place }: { place: string }) {
                         >
                             <ProjectShot
                                 project={project}
-                                sizes="(min-width: 768px) 520px, 92vw"
+                                sizes="(min-width: 1024px) 340px, 92vw"
                                 className="aspect-16/10"
                             />
                         </NavLink>

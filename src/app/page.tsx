@@ -149,7 +149,7 @@ export default function HomePage() {
             >
                 <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
                     <SectionHeading label="Live work">
-                        Two apps you can try right now.
+                        Three projects you can try right now.
                     </SectionHeading>
                     <NavLink
                         href="/work"

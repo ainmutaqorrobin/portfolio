@@ -11,14 +11,18 @@
         {
             "id": "web-app",
             "title": "Build your web app.",
-            "promise": "Customer portals, dashboards and internal tools.",
-            "proof": "Book Review Platform and AI Notes are both live, so you can open them and try them.",
+            "promise": "Landing pages, customer portals, dashboards and internal tools.",
+            "proof": "Book Review Platform, AI Notes and a hotel landing page concept are all live, so you can open them and try them.",
             "links": [
                 {
                     "label": "Book Review Platform",
                     "href": "/work/book-review-platform"
                 },
-                { "label": "AI Notes", "href": "/work/ai-notes" }
+                { "label": "AI Notes", "href": "/work/ai-notes" },
+                {
+                    "label": "Smokehouse Hotel Concept",
+                    "href": "/work/smokehouse-landing-page"
+                }
             ]
         },
         {

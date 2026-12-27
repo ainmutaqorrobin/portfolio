@@ -178,6 +178,7 @@
             "Redux",
             "Zustand",
             "Tailwind CSS",
+            "GSAP",
             "Radix UI"
         ],
         "Mobile": [

@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = pageMetadata({
     title: 'Work',
     description:
-        'Two live apps you can open and try, and the tools and infrastructure Ain Mutaqorrobin builds for other engineers.',
+        'Three live projects you can open and try, and the tools and infrastructure Ain Mutaqorrobin builds for other engineers.',
     path: '/work',
 })
 
@@ -28,8 +28,8 @@ export default function WorkPage() {
                     className="reveal max-w-2xl text-[19px] leading-relaxed text-body"
                     style={reveal(2)}
                 >
-                    Two live apps you can open and try. Below them, the tools
-                    and infrastructure I build for other engineers.
+                    Three live projects you can open and try. Below them, the
+                    tools and infrastructure I build for other engineers.
                 </p>
             </section>
 
@@ -37,7 +37,7 @@ export default function WorkPage() {
                 className="reveal flex flex-col gap-7 border-t border-line py-14"
                 style={reveal(3)}
             >
-                <SectionHeading label="Live apps">
+                <SectionHeading label="Live projects">
                     Open them and try them.
                 </SectionHeading>
                 <LiveProjects place="work" />
