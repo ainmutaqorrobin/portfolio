@@ -35,6 +35,17 @@ html {
     outline-offset: 3px;
 }
 
+/*
+ * A card that is one big link (the link's ::after covers the card) draws its
+ * focus ring around the whole card, with has-focus-visible classes on the
+ * card. The link's own ring is switched off here so there is one ring, not
+ * two. It has to be plain CSS: the rule above is unlayered, so a Tailwind
+ * outline utility on the link would lose to it.
+ */
+.card-link:focus-visible {
+    outline: none;
+}
+
 @utility shell {
     margin-inline: auto;
     width: 100%;
@@ -227,8 +238,13 @@ html {
     }
 }
 
+/*
+ * The cursor blinks four times and then holds. Anything that blinks or moves
+ * by itself for more than five seconds needs a pause control (WCAG 2.2.2),
+ * and a headline should not have to compete with its own cursor.
+ */
 .cursor-block {
-    animation: blink 1.1s steps(1, end) infinite;
+    animation: blink 1.1s steps(1, end) 4;
 }
 
 @keyframes blink {
@@ -272,16 +288,20 @@ html {
     animation-delay: calc(620ms + var(--r, 0) * 140ms);
 }
 
-/* Queues and events keep moving, so async hops read at a glance. */
+/*
+ * Queues and events are amber dashes. They flow for a few seconds once the
+ * diagram is on screen, so async hops read at a glance, then rest: the same
+ * five-second limit as the cursor. Whole iterations only, so the dashes stop
+ * where they started and do not jump.
+ */
 .diagram-edge-async {
     stroke-dasharray: 6 6;
-    animation: edge-flow 1.1s linear infinite;
 }
 
 [data-diagram='shown'] .diagram-edge-async {
     animation:
         fade-in 500ms ease-out calc(260ms + var(--r, 0) * 140ms) both,
-        edge-flow 1.1s linear infinite;
+        edge-flow 1.1s linear 4;
 }
 
 @keyframes diagram-pop {
@@ -375,10 +395,28 @@ html {
         1.5 * var(--gap-max) * 0.848 + var(--h) / 2 + var(--lift) * 0.848 + 8px
     );
     --label-w: 96px;
+    /*
+      When the drawing starts to appear. It takes the place after the
+      headline, the pitch and the buttons in the page's entrance (.reveal with
+      --i: 4), so the offer is read first and the picture follows it.
+    */
+    --arrive: 300ms;
 
     position: relative;
     width: calc(var(--w) + var(--label-w));
     max-width: 100%;
+    /* `backwards` hides it while it waits and leaves nothing behind after. */
+    animation: reveal 600ms var(--ease-out-expo) var(--arrive) backwards;
+}
+
+/*
+  The narrowest screens (320px: an old phone, or a laptop zoomed to 400%) get
+  a smaller slab, so the labels still fit beside it without widening the page.
+*/
+@media (width < 22.5rem) {
+    .stack {
+        --s: 132px;
+    }
 }
 
 @media (width >= 40rem) {
@@ -422,10 +460,11 @@ html {
 /* --n counts up from the bottom slab. The stack opens around its middle. */
 .stack-layer {
     transform: translateZ(calc((var(--n) - 1.5) * var(--gap)));
-    animation: stack-close 1100ms var(--ease-out-expo) 150ms backwards;
+    animation: stack-close 900ms var(--ease-out-expo)
+        calc(var(--arrive) + 150ms) backwards;
 }
 
-/* On load the slabs start apart and come together. */
+/* The slabs fade in apart, then come together. */
 @keyframes stack-close {
     from {
         transform: translateZ(calc((var(--n) - 1.5) * var(--gap-max)));
@@ -574,7 +613,8 @@ html {
                 0.7071 * var(--dys)
         )
     );
-    animation: stack-label-close 1100ms var(--ease-out-expo) 150ms backwards;
+    animation: stack-label-close 900ms var(--ease-out-expo)
+        calc(var(--arrive) + 150ms) backwards;
     transition: color 200ms ease-out;
 }
 
@@ -721,6 +761,7 @@ html {
         --explode: 1;
     }
 
+    .stack,
     .stack-layer,
     .stack-label {
         animation: none;

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { ScrollRegion } from '@/components/scroll-region'
 import { NavLink } from '@/components/site/nav-link'
 import { PageTransition } from '@/components/site/page-transition'
 import {
@@ -173,14 +174,18 @@ export default async function ProjectPage({
                         <figcaption className="font-mono text-xs text-faint">
                             How it&apos;s used: one command in a terminal
                         </figcaption>
-                        <pre className="overflow-x-auto border border-line bg-ink-2 px-6 py-10 font-mono text-[clamp(18px,3vw,32px)] font-semibold">
+                        <ScrollRegion
+                            as="pre"
+                            label="Command"
+                            className="overflow-x-auto border border-line bg-ink-2 px-6 py-10 font-mono text-[clamp(18px,3vw,32px)] font-semibold"
+                        >
                             <span className="text-faint">$ </span>
                             {project.command}
                             <span
                                 aria-hidden
                                 className="cursor-block ml-2 inline-block h-[0.9em] w-[0.5em] bg-accent align-[-0.1em]"
                             />
-                        </pre>
+                        </ScrollRegion>
                     </figure>
                 ) : null}
             </section>

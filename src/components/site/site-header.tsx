@@ -23,24 +23,32 @@ export function SiteHeader() {
         <>
             <header className="site-header sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur-md">
                 <div className="shell flex items-center justify-between gap-4 py-3 font-mono text-[13px]">
+                    {/*
+                      The link is named by what it shows, plus where it goes:
+                      "Ain Mutaqorrobin, home". A separate aria-label would stop
+                      voice control from matching the name on screen.
+                    */}
                     <NavLink
                         href="/"
-                        aria-label="Home"
                         onClick={closeMenu}
                         className="flex min-h-11 min-w-0 items-center overflow-hidden"
                     >
                         <span className="flex-none font-semibold text-fg">
                             Ain Mutaqorrobin
                         </span>
+                        <span className="sr-only">, home</span>
                         {/*
                           Re-keyed per route so the breadcrumb types itself out
                           again. A 404 hydrates with the prerendered `/ 404`, not
                           the unknown URL the visitor typed, hence the suppression.
                           Hidden on phones, where it would be cut off mid-word and
-                          the open menu already marks the current page.
+                          the open menu already marks the current page. Hidden
+                          from screen readers too: the page heading and the
+                          marked nav link already say where the visitor is.
                         */}
                         <span
                             key={pathname}
+                            aria-hidden
                             suppressHydrationWarning
                             className="type-path ml-2 min-w-0 text-accent"
                             style={{ '--chars': crumb.length } as CSSProperties}

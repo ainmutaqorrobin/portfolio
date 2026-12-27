@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 
+import { ScrollRegion } from '@/components/scroll-region'
 import { cn } from '@/lib/utils'
 
 /**
@@ -135,9 +136,13 @@ export function PlusList({ items }: { items: string[] }) {
 
 export function Shell({ children }: { children: ReactNode }) {
     return (
-        <pre className="overflow-x-auto bg-ink-2 px-4 py-4 font-mono text-[13px] leading-relaxed text-body">
+        <ScrollRegion
+            as="pre"
+            label="Code sample"
+            className="overflow-x-auto bg-ink-2 px-4 py-4 font-mono text-[13px] leading-relaxed text-body"
+        >
             {children}
-        </pre>
+        </ScrollRegion>
     )
 }
 

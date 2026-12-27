@@ -102,8 +102,10 @@ export function MobileMenu({
         if (!open) return
 
         const root = document.documentElement
+        // Everything but the header and the menu is switched off. That
+        // includes the skip link, whose target is behind the menu.
         const behind = Array.from(
-            document.querySelectorAll<HTMLElement>('main, footer')
+            document.querySelectorAll<HTMLElement>('.skip-link, main, footer')
         )
         root.style.overflow = 'hidden'
         behind.forEach((element) => (element.inert = true))

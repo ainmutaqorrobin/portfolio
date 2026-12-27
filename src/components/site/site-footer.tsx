@@ -19,9 +19,14 @@ export function SiteFooter() {
             <div className="grid gap-8 border-t border-line py-10 font-mono text-xs text-faint md:grid-cols-[1fr_auto] md:items-end md:gap-x-10">
                 <div className="flex flex-col gap-2">
                     <span>Email me</span>
+                    {/*
+                      The address is one unbreakable word. Its size eases down
+                      on the narrowest screens (320px: an old phone, or a
+                      laptop zoomed to 400%) so it never pushes the page wider.
+                    */}
                     <a
                         href={`mailto:${contact.email}`}
-                        className="flex items-center gap-2.5 text-base text-fg transition-colors hover:text-accent"
+                        className="flex items-center gap-2.5 text-[clamp(13px,4.4vw,16px)] leading-6 text-fg transition-colors hover:text-accent"
                         {...track(trackEvent.email, { place: 'footer' })}
                     >
                         <ContactIcon kind="email" />

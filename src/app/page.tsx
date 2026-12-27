@@ -73,7 +73,11 @@ export default function HomePage() {
                         style={reveal(0)}
                     >
                         <span>{name}</span>
-                        <span aria-hidden className="text-faint">
+                        {/* On the narrowest screens the role wraps, so its dot goes. */}
+                        <span
+                            aria-hidden
+                            className="text-faint max-[22.5rem]:hidden"
+                        >
                             ·
                         </span>
                         <span>{role}</span>

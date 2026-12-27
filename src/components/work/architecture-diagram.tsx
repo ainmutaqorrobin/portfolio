@@ -92,7 +92,10 @@ export function ArchitectureDiagram({
 
     return (
         <>
-            <DiagramReveal className="overflow-x-auto">
+            <DiagramReveal
+                label="Architecture diagram"
+                className="overflow-x-auto"
+            >
                 <svg
                     viewBox={`0 0 ${WIDTH} ${height}`}
                     role="img"

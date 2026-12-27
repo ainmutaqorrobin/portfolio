@@ -29,7 +29,7 @@ export function ServiceCards() {
                         {/* The link's ::after covers the card, so all of it is clickable. */}
                         <NavLink
                             href={`/services#${service.id}`}
-                            className="transition-colors group-hover:text-accent after:absolute after:inset-0 focus-visible:outline-none"
+                            className="card-link transition-colors group-hover:text-accent after:absolute after:inset-0"
                         >
                             {service.title}
                         </NavLink>
