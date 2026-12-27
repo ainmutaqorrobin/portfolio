@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
  * The happy path of a case study as a chain of steps, plus the failure case.
  *
  * Each arrow belongs to the step after it, so on wide screens a wrapped line
- * starts with "──▶ step" instead of leaving an arrow pointing at nothing. On
+ * starts with "→ step" instead of leaving an arrow pointing at nothing. On
  * phones the chain runs top to bottom: full-width steps with a centred ↓
  * between them, so every arrow lines up whatever each label's length.
  */
@@ -31,9 +31,25 @@ export function FlowStrip({
                                     className="py-1.5 text-faint sm:px-2.5 sm:py-0"
                                 >
                                     <span className="sm:hidden">↓</span>
-                                    <span className="hidden sm:inline">
-                                        ──▶
-                                    </span>
+                                    {/* Drawn, not typed: the font has no
+                                        arrowhead, and one borrowed from
+                                        another font sits below the line. */}
+                                    <svg
+                                        width="34"
+                                        height="10"
+                                        viewBox="0 0 34 10"
+                                        className="hidden sm:block"
+                                    >
+                                        <path
+                                            d="M0 5H27"
+                                            stroke="currentColor"
+                                            strokeWidth="1.5"
+                                        />
+                                        <path
+                                            d="M26 1L34 5L26 9z"
+                                            fill="currentColor"
+                                        />
+                                    </svg>
                                 </span>
                             ) : null}
                             <span
