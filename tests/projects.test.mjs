@@ -118,9 +118,10 @@ test('case studies have every section the page renders', () => {
 
 test('client-facing projects have a plain-language block and a live site', () => {
     const clientFacing = projects.filter((p) => p.plain)
-    assert.ok(
-        clientFacing.length > 0,
-        'the home page needs at least one project with a plain block'
+    assert.equal(
+        clientFacing.length,
+        2,
+        'Home and Work say "two" apps, and LiveProjects is laid out for two'
     )
     for (const project of clientFacing) {
         const where = (key) => `${project.slug}: plain.${key}`
