@@ -311,6 +311,7 @@ html {
  */
 [data-dot] {
     opacity: 0;
+    transition: opacity 180ms ease-out;
     fill: var(--color-accent);
 }
 
@@ -333,9 +334,11 @@ html {
 .diagram-node > div,
 .diagram-node > path {
     transition:
-        stroke 200ms ease-out,
-        border-color 200ms ease-out,
-        background-color 200ms ease-out;
+        stroke 300ms ease-out,
+        stroke-width 300ms ease-out,
+        fill 300ms ease-out,
+        border-color 300ms ease-out,
+        background-color 300ms ease-out;
 }
 
 [data-edge][data-live] {
@@ -367,13 +370,22 @@ html {
     display: grid;
 }
 
+/* The old caption fades out before the new one fades in, so they never mix. */
 .trace-notes > li {
     grid-area: 1 / 1;
     visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity 160ms ease-in,
+        visibility 0s 160ms;
 }
 
 .trace-notes > li[data-current] {
     visibility: visible;
+    opacity: 1;
+    transition:
+        opacity 280ms ease-out 160ms,
+        visibility 0s 160ms;
 }
 
 /* Nothing can play without JavaScript, so every step is simply listed. */
@@ -393,6 +405,7 @@ html {
     .trace-notes > li {
         grid-area: auto;
         visibility: visible;
+        opacity: 1;
     }
 }
 
@@ -870,6 +883,9 @@ html {
         transition: none;
     }
 
+    [data-dot],
+    .trace-notes > li,
+    .trace-notes > li[data-current],
     .diagram-edge,
     .diagram-edge-async,
     .diagram-node > div,

@@ -20,7 +20,8 @@ export type TraceLeg = {
 export type TraceStep = { note: string; paths: TraceLeg[][] }
 
 // Milliseconds: the sending box lights up, a dot crosses one arrow, and a box
-// it passes through holds it for a moment.
+// it passes through holds it for a moment. START and HOLD have to outlast the
+// dot's fade in globals.css (180ms).
 const START = 250
 const LEG = 900
 const HOLD = 280
@@ -76,8 +77,12 @@ function drawStep(svg: SVGSVGElement, step: TraceStep, time: number) {
         const point = path.getPointAtLength(
             length * (leg.back ? 1 - along : along)
         )
-        dot.setAttribute('transform', `translate(${point.x} ${point.y})`)
-        dot.dataset.dot = tone
+        // Before it leaves, the dot may still be fading out where the last step
+        // ended, so it is not moved until it shows again.
+        if (progress > 0) {
+            dot.setAttribute('transform', `translate(${point.x} ${point.y})`)
+            dot.dataset.dot = tone
+        }
         // Between two arrows the dot is inside the box, which is lit instead.
         dot.style.opacity = progress > 0 && progress < 1 ? '1' : '0'
         xs.push(point.x)
