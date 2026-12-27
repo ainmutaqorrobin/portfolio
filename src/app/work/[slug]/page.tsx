@@ -319,20 +319,25 @@ export default async function ProjectPage({
                 </div>
             </section>
 
-            <section className="flex flex-wrap gap-x-8 gap-y-6 border-t border-line py-14">
-                <SectionLabel as={sectionAs} className="flex-[1_1_220px]">
-                    Run it yourself
-                </SectionLabel>
-                <div className="flex min-w-0 flex-[3_1_480px] flex-col gap-3">
-                    {study.deploy.map((step) => (
-                        <Shell key={step.command}>
-                            <span className="text-faint"># {step.comment}</span>
-                            {'\n'}
-                            <span className="text-faint">$</span> {step.command}
-                        </Shell>
-                    ))}
-                </div>
-            </section>
+            {study.deploy.length > 0 ? (
+                <section className="flex flex-wrap gap-x-8 gap-y-6 border-t border-line py-14">
+                    <SectionLabel as={sectionAs} className="flex-[1_1_220px]">
+                        Run it yourself
+                    </SectionLabel>
+                    <div className="flex min-w-0 flex-[3_1_480px] flex-col gap-3">
+                        {study.deploy.map((step) => (
+                            <Shell key={step.command}>
+                                <span className="text-faint">
+                                    # {step.comment}
+                                </span>
+                                {'\n'}
+                                <span className="text-faint">$</span>{' '}
+                                {step.command}
+                            </Shell>
+                        ))}
+                    </div>
+                </section>
+            ) : null}
 
             {study.lessons.length > 0 ? (
                 <section className="flex flex-wrap gap-x-8 gap-y-6 border-t border-line py-14">
@@ -385,6 +390,8 @@ export default async function ProjectPage({
 }
 
 function SourceLink({ project }: { project: Project }) {
+    if (!project.githubRepo) return null
+
     return (
         <a
             href={project.githubRepo}

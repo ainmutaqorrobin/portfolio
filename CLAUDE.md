@@ -38,7 +38,7 @@ A pre-commit hook (`.githooks/pre-commit`, installed by `npm install` via the `p
 All copy lives in three JSON files in `src/data/`:
 
 - `profile.json`: bio, the home page's `headline`, `tagline` and `status`, the four `layers` of the hero drawing, the `dayJob` lines, work history, education, certifications, skills, contact, and the portrait and résumé paths.
-- `projects.json`: projects and their case studies. A project with a `plain` block is client-facing: it is listed first, described in plain language, with a "Try it" button. The others are listed under "Engineering".
+- `projects.json`: projects and their case studies. A project with a `plain` block is client-facing: it is listed first, described in plain language, with a "Try it" button. The others are listed under "Engineering". There are three client-facing projects: Home and Work say "three" in their copy and `LiveProjects` is laid out for three, so change those and the test together. An empty `githubRepo` hides the source link and an empty `deploy` hides "Run it yourself", for a project whose repository is private.
 - `services.json`: the four services with their proof, what every project includes, and the steps of how a project runs.
 
 `src/lib/content.ts` imports them and **casts** them to TypeScript types without runtime validation, so `tests/projects.test.mjs` is the real schema guard: it reads the JSON directly (plain `.mjs`, it cannot import the TS) and checks things the type system can't, such as case-study diagram integrity, that image, portrait and résumé files exist in `public/`, that every service links somewhere real, and certification URLs. When you change the data shape, update the type in `content.ts`, the page that renders it, and the test together.

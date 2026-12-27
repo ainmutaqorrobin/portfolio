@@ -1,5 +1,248 @@
 [
     {
+        "slug": "smokehouse-landing-page",
+        "name": "Smokehouse Hotel Concept",
+        "date": "2026",
+        "stack": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "GSAP",
+            "Lenis",
+            "sharp",
+            "Playwright",
+            "Vercel"
+        ],
+        "status": "live",
+        "githubRepo": "",
+        "hostedLink": "https://smokehouse.mutaqorrobin.online",
+        "image": "/work/smokehouse.png",
+        "plain": {
+            "summary": "A redesigned landing page for a 1937 country house hotel that loads fast and puts WhatsApp one tap away.",
+            "what": "One page that shows the rooms, the food, the garden and the weddings, with a way to call or message the hotel. As you scroll, evening falls on the house and its windows light up one by one.",
+            "who": "Hotels, restaurants and venues with good photos and a slow or dated website that gives visitors no easy way to get in touch.",
+            "did": "All of it: the review of the original site, the design, the build, the image work, the testing and the launch. The photos and logo belong to the hotel.",
+            "tryNote": "An unofficial concept, not made for or with the hotel. Its call and WhatsApp buttons reach the real hotel."
+        },
+        "tagline": "An unofficial hotel redesign with scroll-driven motion, scoring 93 on mobile Lighthouse where the original scored 45.",
+        "summary": [
+            "An unofficial redesign concept for the Smokehouse Hotel in Cameron Highlands, built as a single static page from the hotel's own words and photographs.",
+            "The page follows a day at the house, from morning mist to a garden wedding at night. GSAP drives the motion, a build script prepares every photo in several sizes, and scripted browser checks cover accessibility and interactions. The concept is hidden from search engines because it is not the hotel's site."
+        ],
+        "caseStudy": {
+            "headline": "Scroll, and the house lights up.",
+            "problem": [
+                "The hotel has a professional photo library, a well known afternoon tea and a wedding garden. When I measured its home page in October 2026, it scored 45 on mobile Lighthouse, took 14.4 seconds to show its main content on a simulated slow phone connection, and showed no phone number or WhatsApp.",
+                "The concept scores 93 on the same test and shows its main content in 3.1 seconds. The first view on a phone went from 3.4 MB to 0.6 MB. These are lab results. Whether it brings more bookings is unproven until it runs as the real site."
+            ],
+            "stackGroups": [
+                {
+                    "label": "frontend",
+                    "items": "Next.js 16 · React 19 · Tailwind v4 · Vercel"
+                },
+                {
+                    "label": "motion",
+                    "items": "GSAP ScrollTrigger · SplitText · DrawSVG · Lenis"
+                },
+                {
+                    "label": "images",
+                    "items": "sharp · AVIF, WebP and JPEG"
+                },
+                {
+                    "label": "checks",
+                    "items": "axe-core · Playwright · Lighthouse"
+                }
+            ],
+            "flow": {
+                "title": "Dusk falls on the house",
+                "states": [
+                    "page opens",
+                    "mist lifts",
+                    "scroll",
+                    "windows light up",
+                    "story begins"
+                ],
+                "steps": [
+                    "On a first desktop visit the hotel's logo draws itself. Phones skip this, because it would delay the main photo.",
+                    "Once the fonts are ready, the mist lifts and the headline rises line by line.",
+                    "On desktop the first screen is pinned, so scrolling moves time forward instead of moving the page. On phones it plays as the page scrolls.",
+                    "A dusk tint fades in and 20 window glows switch on one after another. They are CSS gradients on a GSAP timeline, with no video and no WebGL.",
+                    "Visitors who ask for reduced motion skip all of it and see the house already lit."
+                ]
+            },
+            "decisions": [
+                {
+                    "tag": "images first",
+                    "title": "Every photo is prepared before launch",
+                    "body": "A script turns 55 photos into AVIF and WebP at up to four widths, with one JPEG as the fallback. Each phone or laptop downloads only the size it needs."
+                },
+                {
+                    "tag": "less on phones",
+                    "title": "Phones get a lighter version of the motion",
+                    "body": "Smooth scrolling and the logo animation are loaded only when a desktop needs them, so phones never download that code."
+                },
+                {
+                    "tag": "tested motion",
+                    "title": "The animations have their own test",
+                    "body": "A Playwright script uses the page like a visitor in Chromium and WebKit. It opens the menu, the room details and the links, and fails if one stops working."
+                },
+                {
+                    "tag": "clearly unofficial",
+                    "title": "Nobody should mistake it for the hotel",
+                    "body": "A notice at the top links to the real site, the footer repeats it, and search engines are told to stay away."
+                }
+            ],
+            "deploy": [],
+            "lessons": [],
+            "diagram": {
+                "title": "Architecture: a static page and its image pipeline",
+                "cols": 4,
+                "rows": 3,
+                "nodes": [
+                    {
+                        "id": "photos",
+                        "name": "hotel photos",
+                        "detail": "55 originals from the hotel site",
+                        "col": 0,
+                        "row": 0,
+                        "kind": "external"
+                    },
+                    {
+                        "id": "content",
+                        "name": "site.ts",
+                        "detail": "every fact and line of copy",
+                        "col": 1.5,
+                        "row": 0
+                    },
+                    {
+                        "id": "motion",
+                        "name": "GSAP",
+                        "detail": "scroll timelines · lighter on phones",
+                        "col": 3,
+                        "row": 0
+                    },
+                    {
+                        "id": "pipeline",
+                        "name": "build-images",
+                        "detail": "sharp · up to 4 widths each",
+                        "col": 0,
+                        "row": 1
+                    },
+                    {
+                        "id": "page",
+                        "name": "Next.js page",
+                        "detail": "rendered once, at build time",
+                        "col": 1.5,
+                        "row": 1,
+                        "highlight": true
+                    },
+                    {
+                        "id": "files",
+                        "name": "image files",
+                        "detail": "AVIF · WebP · JPEG fallback",
+                        "col": 0,
+                        "row": 2,
+                        "kind": "store"
+                    },
+                    {
+                        "id": "vercel",
+                        "name": "Vercel",
+                        "detail": "serves the page from cache",
+                        "col": 1.5,
+                        "row": 2
+                    },
+                    {
+                        "id": "visitor",
+                        "name": "visitor",
+                        "detail": "phone or laptop",
+                        "col": 3,
+                        "row": 2,
+                        "kind": "external"
+                    }
+                ],
+                "edges": [
+                    {
+                        "from": "photos",
+                        "to": "pipeline",
+                        "label": "download"
+                    },
+                    {
+                        "from": "pipeline",
+                        "to": "files",
+                        "label": "resize"
+                    },
+                    {
+                        "from": "pipeline",
+                        "to": "page",
+                        "label": "image sizes"
+                    },
+                    {
+                        "from": "content",
+                        "to": "page",
+                        "label": "copy"
+                    },
+                    {
+                        "from": "motion",
+                        "to": "page",
+                        "label": "animation"
+                    },
+                    {
+                        "from": "files",
+                        "to": "vercel",
+                        "label": "deploy"
+                    },
+                    {
+                        "from": "page",
+                        "to": "vercel",
+                        "label": "deploy"
+                    },
+                    {
+                        "from": "vercel",
+                        "to": "visitor",
+                        "label": "page"
+                    }
+                ],
+                "trace": {
+                    "title": "Follow a photo",
+                    "steps": [
+                        {
+                            "note": "The original photos are downloaded once.",
+                            "paths": [["photos", "pipeline"]]
+                        },
+                        {
+                            "note": "The script saves each photo in several sizes and formats.",
+                            "paths": [["pipeline", "files"]]
+                        },
+                        {
+                            "note": "The page is built with the copy, the animation code and the list of image sizes.",
+                            "paths": [
+                                ["content", "page"],
+                                ["motion", "page"],
+                                ["pipeline", "page"]
+                            ]
+                        },
+                        {
+                            "note": "The page and the image files are deployed together.",
+                            "paths": [
+                                ["page", "vercel"],
+                                ["files", "vercel"]
+                            ]
+                        },
+                        {
+                            "note": "A visitor opens the page.",
+                            "paths": [["visitor", "vercel"]]
+                        },
+                        {
+                            "note": "The page comes back, and the browser picks the photo size that fits the screen.",
+                            "paths": [["vercel", "visitor"]]
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
         "slug": "book-review-platform",
         "name": "Book Review Platform",
         "date": "2025",

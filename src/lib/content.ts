@@ -79,6 +79,7 @@ export type CaseStudy = {
         steps: string[]
     }
     decisions: { tag: string; title: string; body: string }[]
+    /** Leave empty when visitors cannot run it, e.g. a private repository. */
     deploy: { comment: string; command: string }[]
     /** Hidden until written, so a draft never ships as a visible TODO. */
     lessons: string[]
@@ -105,6 +106,7 @@ export type Project = {
     date: string
     stack: string[]
     status: ProjectStatus
+    /** Empty when the repository is private, which hides the source link. */
     githubRepo: string
     hostedLink: string
     tagline: string
@@ -216,7 +218,7 @@ export const caseStudyProjects = siteProjects.filter(
     (project) => project.caseStudy
 )
 
-/** Live apps a client can open and try, shown first. */
+/** Live projects a client can open and try, shown first. */
 export const clientProjects = siteProjects.filter(
     (project): project is ClientProject =>
         Boolean(project.plain && project.image)

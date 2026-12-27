@@ -144,8 +144,8 @@ test('client-facing projects have a plain-language block and a live site', () =>
     const clientFacing = projects.filter((p) => p.plain)
     assert.equal(
         clientFacing.length,
-        2,
-        'Home and Work say "two" apps, and LiveProjects is laid out for two'
+        3,
+        'Home and Work say "three" projects, and LiveProjects is laid out for three'
     )
     for (const project of clientFacing) {
         const where = (key) => `${project.slug}: plain.${key}`
