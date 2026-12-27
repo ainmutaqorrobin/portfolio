@@ -7,6 +7,7 @@ import { PageTransition } from '@/components/site/page-transition'
 import {
     buttonGhost,
     buttonPrimary,
+    cellGrid,
     reveal,
     SectionLabel,
     Shell,
@@ -290,11 +291,18 @@ export default async function ProjectPage({
 
             <section className="flex flex-col gap-6 border-t border-line py-14">
                 <SectionLabel as={sectionAs}>Key decisions</SectionLabel>
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-px border border-line bg-line">
+                <div className={cellGrid}>
                     {study.decisions.map((decision, i) => (
                         <div
                             key={decision.title}
-                            className="flex flex-col gap-2.5 bg-ink p-6"
+                            className={cn(
+                                'flex flex-col gap-2.5 bg-ink p-6',
+                                // Threes sit in one row. Four would leave one
+                                // alone under them, so they sit in pairs.
+                                study.decisions.length % 3 === 0
+                                    ? 'flex-[1_1_260px]'
+                                    : 'flex-[1_1_360px]'
+                            )}
                         >
                             <span className="font-mono text-xs text-faint">
                                 {String(i + 1).padStart(2, '0')} /{' '}

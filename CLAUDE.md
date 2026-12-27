@@ -115,6 +115,8 @@ Labels have no collision detection; positions in the data are tuned by hand so l
 
 Colour tokens (`ink`, `fg`, `body`, `dim`, `faint`, `line`, `accent`, `ok`, `err`, …) and fonts (Martian Mono, Geist via `next/font`) are defined in the `@theme` block of `globals.css`. There is no `tailwind.config`. The site is dark-only, with no theme toggle.
 
+Boxes divided by hairlines are dark cells on a `bg-line` box with a 1px gap, so a row that is not full shows the box as a grey block. When the number of cells comes from the data, use `cellGrid` from `ui.tsx`: its cells grow to fill the last row.
+
 ## Content conventions
 
 - Visible copy uses plain language. The look is terminal-inspired, but business owners and recruiters read it, so don't put shell jargon (`cd`, `cat`, `$ whoami`, version numbers for jobs) in labels or headings. Real commands shown as commands (e.g. `bun create bunship` in a code block) are fine.

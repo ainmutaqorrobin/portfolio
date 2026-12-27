@@ -146,6 +146,16 @@ export function Shell({ children }: { children: ReactNode }) {
     )
 }
 
+/**
+ * Dark cells on a line-coloured box, so the gaps between them draw the lines.
+ * An empty cell would let the box show through as a grey block, so the cells
+ * grow to fill a last row that is not full. Give each cell a width to start
+ * from, such as `flex-[1_1_260px]`. The cells may shrink below their longest
+ * word, otherwise one long tag widens its cell and breaks the row early.
+ */
+export const cellGrid =
+    'flex flex-wrap gap-px border border-line bg-line *:min-w-0'
+
 export const buttonPrimary =
     'inline-flex min-h-11 items-center bg-accent px-5 font-mono text-[13px] font-semibold text-ink transition-opacity hover:opacity-85'
 export const buttonGhost =

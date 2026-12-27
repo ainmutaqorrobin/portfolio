@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { NavLink } from '@/components/site/nav-link'
 import { PageTransition } from '@/components/site/page-transition'
 import {
+    cellGrid,
     Eyebrow,
     PageTitle,
     reveal,
@@ -77,11 +78,11 @@ export default function AboutPage() {
                 style={reveal(4)}
             >
                 <SectionLabel>How I work</SectionLabel>
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-px border border-line bg-line">
+                <div className={cellGrid}>
                     {principles.map((principle, i) => (
                         <div
                             key={principle.title}
-                            className="flex flex-col gap-3 bg-ink p-7"
+                            className="flex flex-[1_1_260px] flex-col gap-3 bg-ink p-7"
                         >
                             <span className="font-mono text-xs text-accent">
                                 {String(i + 1).padStart(2, '0')}
@@ -107,11 +108,11 @@ export default function AboutPage() {
                   across lines, so "Tailwind CSS" or "Monorepo (Nx, Turbo)"
                   always reads as a single item.
                 */}
-                <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-px border border-line bg-line">
+                <ul className={cellGrid}>
                     {Object.entries(skills).map(([group, items]) => (
                         <li
                             key={group}
-                            className="flex flex-col gap-4 bg-ink p-5"
+                            className="flex flex-[1_1_300px] flex-col gap-4 bg-ink p-5"
                         >
                             <h3 className="flex items-baseline justify-between gap-3 text-[13px] font-semibold text-fg">
                                 {group}
