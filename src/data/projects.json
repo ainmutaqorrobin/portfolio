@@ -1447,13 +1447,6 @@
                         "row": 1
                     },
                     {
-                        "id": "ansible",
-                        "name": "ansible controller",
-                        "detail": "t3.micro · 10.0.0.135 · common role only",
-                        "col": 2,
-                        "row": 2
-                    },
-                    {
                         "id": "monitoring",
                         "name": "monitoring",
                         "detail": "10.0.0.136 · Prometheus :9090 · Grafana :3000",
@@ -1485,11 +1478,6 @@
                     {
                         "from": "ssm",
                         "to": "web",
-                        "label": "configure"
-                    },
-                    {
-                        "from": "ssm",
-                        "to": "ansible",
                         "label": "configure"
                     },
                     {
@@ -1533,10 +1521,10 @@
                     ]
                 }
             },
-            "headline": "Three servers, two subnets, zero clicks in the console.",
+            "headline": "Two servers, two subnets, zero clicks in the console.",
             "problem": [
                 "The bootcamp's final brief was to design, provision, configure, deploy, monitor and document a complete system, and to do it reproducibly instead of clicking around the AWS console.",
-                "Terraform builds the network and servers and writes the Ansible inventory. Ansible configures every box and runs the app from ECR. Prometheus and Grafana run on their own server in the private subnet."
+                "Terraform builds the network and servers and writes the Ansible inventory. Ansible configures both servers and runs the app from ECR. Prometheus and Grafana run on their own server in the private subnet."
             ],
             "stackGroups": [
                 {
@@ -1549,7 +1537,7 @@
                 },
                 {
                     "label": "compute",
-                    "items": "3 × t3.micro · Ubuntu 24.04 · ap-southeast-1"
+                    "items": "2 × t3.micro · Ubuntu 24.04 · ap-southeast-1"
                 },
                 {
                     "label": "observability",
@@ -1566,9 +1554,9 @@
                     "monitoring up"
                 ],
                 "steps": [
-                    "terraform apply builds the VPC, both subnets, the internet and NAT gateways, three Ubuntu servers and the ECR repository, with state kept in S3.",
+                    "terraform apply builds the VPC, both subnets, the internet and NAT gateways, two Ubuntu servers and the ECR repository, with state kept in S3.",
                     "Terraform renders inventory.ini from a template with each server's instance ID, the SSH key and the ECR repository URI.",
-                    "The playbook applies common to every host (AWS CLI, timezone, SSM agent), then docker and webapp to the web server, and docker and monitoring to the monitoring server.",
+                    "The playbook applies common to both hosts (AWS CLI, timezone, SSM agent), then docker and webapp to the web server, and docker and monitoring to the monitoring server.",
                     "The web server pulls the latest image from ECR and runs it on port 80.",
                     "Prometheus and Grafana start as containers on the private monitoring server."
                 ]
@@ -1577,7 +1565,7 @@
                 {
                     "tag": "private by default",
                     "title": "Only the web server is public",
-                    "body": "The Ansible controller and the monitoring server live in the private subnet and reach the internet only outwards, through a NAT gateway."
+                    "body": "The monitoring server lives in the private subnet and reaches the internet only outwards, through a NAT gateway."
                 },
                 {
                     "tag": "infra writes config",
