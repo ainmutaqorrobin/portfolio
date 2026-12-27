@@ -109,6 +109,30 @@ test('case studies have every section the page renders', () => {
             assert.ok(ids.has(edge.to), where(`edge to unknown ${edge.to}`))
         }
 
+        // The dot can only travel along arrows that are drawn.
+        const linked = new Set(
+            diagram.edges.flatMap(({ from, to }) => [
+                `${from} ${to}`,
+                `${to} ${from}`,
+            ])
+        )
+        const { trace } = diagram
+        assert.equal(typeof trace?.title, 'string', where('trace'))
+        assert.ok(trace.steps.length > 1, where('trace has no steps'))
+        const notes = trace.steps.map((step) => step.note)
+        assert.equal(new Set(notes).size, notes.length, where('repeated note'))
+        for (const { note, paths } of trace.steps) {
+            assert.ok(note.length > 0, where('trace step without a note'))
+            assert.ok(paths.length > 0, where(`no path: ${note}`))
+            for (const path of paths) {
+                assert.ok(path.length > 1, where(`path too short: ${note}`))
+                for (let i = 1; i < path.length; i++) {
+                    const hop = `${path[i - 1]} ${path[i]}`
+                    assert.ok(linked.has(hop), where(`no arrow for ${hop}`))
+                }
+            }
+        }
+
         assert.equal(typeof flow?.title, 'string', where('flow'))
         assert.ok(flow.states.length > 0, where('no flow states'))
         assert.equal(new Set(flow.states).size, flow.states.length)

@@ -225,7 +225,48 @@
                         "to": "mastra",
                         "label": "enrich"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a review",
+                    "steps": [
+                        {
+                            "note": "A reader sends a review, and nginx passes it to the API.",
+                            "paths": [["browser", "nginx", "backend"]]
+                        },
+                        {
+                            "note": "The API saves the review straight away, marked as pending.",
+                            "paths": [["backend", "db"]]
+                        },
+                        {
+                            "note": "It puts an AI job in the queue.",
+                            "paths": [["backend", "redis"]]
+                        },
+                        {
+                            "note": "The reader gets a reply. Nobody waits for the AI.",
+                            "paths": [["backend", "nginx", "browser"]]
+                        },
+                        {
+                            "note": "In the background, the worker picks up the job.",
+                            "paths": [["redis", "worker"]]
+                        },
+                        {
+                            "note": "It sends the review to the AI.",
+                            "paths": [["worker", "mastra"]]
+                        },
+                        {
+                            "note": "The summary, mood and tags come back and are saved.",
+                            "paths": [["mastra", "worker", "db"]]
+                        },
+                        {
+                            "note": "The page keeps asking for news. This time the review is ready.",
+                            "paths": [["browser", "nginx", "backend", "db"]]
+                        },
+                        {
+                            "note": "The finished review appears on the page.",
+                            "paths": [["db", "backend", "nginx", "browser"]]
+                        }
+                    ]
+                }
             }
         }
     },
@@ -437,7 +478,40 @@
                         "to": "vectors",
                         "label": "vector search"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a question",
+                    "steps": [
+                        {
+                            "note": "You ask a question. It goes to the chat endpoint with your sign-in token.",
+                            "paths": [["app", "chat"]]
+                        },
+                        {
+                            "note": "The model reads the question.",
+                            "paths": [["chat", "gpt"]]
+                        },
+                        {
+                            "note": "It asks for a search of your notes.",
+                            "paths": [["gpt", "chat"]]
+                        },
+                        {
+                            "note": "The search text becomes a vector and is compared with your notes only.",
+                            "paths": [["chat", "related", "vectors"]]
+                        },
+                        {
+                            "note": "Notes that score above 0.3 come back.",
+                            "paths": [["vectors", "related", "chat"]]
+                        },
+                        {
+                            "note": "The model reads those notes.",
+                            "paths": [["chat", "gpt"]]
+                        },
+                        {
+                            "note": "The answer streams to your screen, with links to the notes it used.",
+                            "paths": [["gpt", "chat", "app"]]
+                        }
+                    ]
+                }
             }
         }
     },
@@ -690,7 +764,44 @@
                         "from": "tooling",
                         "to": "repo"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a run",
+                    "steps": [
+                        {
+                            "note": "You answer the prompts. They become one checked config.",
+                            "paths": [["you", "resolve"]]
+                        },
+                        {
+                            "note": "The config goes to the pipeline, which runs its steps in order.",
+                            "paths": [["resolve", "pipeline"]]
+                        },
+                        {
+                            "note": "The official scaffolders for the apps you picked run at the same time.",
+                            "paths": [
+                                ["pipeline", "web"],
+                                ["pipeline", "mobile"],
+                                ["pipeline", "api"]
+                            ]
+                        },
+                        {
+                            "note": "Each app lands in its own folder of the monorepo.",
+                            "paths": [
+                                ["web", "repo"],
+                                ["mobile", "repo"],
+                                ["api", "repo"]
+                            ]
+                        },
+                        {
+                            "note": "Linting, formatting, Docker and CI go on top, then the first commit is made.",
+                            "paths": [["pipeline", "tooling", "repo"]]
+                        },
+                        {
+                            "note": "The run ends with a report of what was created.",
+                            "paths": [["pipeline", "manifest"]]
+                        }
+                    ]
+                }
             }
         }
     },
@@ -906,7 +1017,36 @@
                         "from": "block",
                         "to": "api"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a new app",
+                    "steps": [
+                        {
+                            "note": "appctl add takes the next free port and writes it in the registry.",
+                            "paths": [["appctl", "registry"]]
+                        },
+                        {
+                            "note": "It writes an HTTP server block, tests it and reloads nginx.",
+                            "paths": [["appctl", "block"]]
+                        },
+                        {
+                            "note": "certbot gets the certificate from Let's Encrypt.",
+                            "paths": [["certbot", "block"]]
+                        },
+                        {
+                            "note": "appctl rewrites the block for HTTPS, then tests and reloads again.",
+                            "paths": [["appctl", "block"]]
+                        },
+                        {
+                            "note": "Now a visitor opens the domain, and nginx sends them to the right app.",
+                            "paths": [["internet", "nginx", "block", "app"]]
+                        },
+                        {
+                            "note": "The page goes back the same way.",
+                            "paths": [["app", "block", "nginx", "internet"]]
+                        }
+                    ]
+                }
             }
         }
     },
@@ -1082,7 +1222,51 @@
                         "to": "redis",
                         "label": "delayed job"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow an order",
+                    "steps": [
+                        {
+                            "note": "An order comes in, and ingress sends it to the orders service.",
+                            "paths": [["ingress", "orders"]]
+                        },
+                        {
+                            "note": "Orders saves it with a 15-minute limit and publishes order:created.",
+                            "paths": [["orders", "nats"]]
+                        },
+                        {
+                            "note": "The buyer gets a reply without waiting for the other services.",
+                            "paths": [["orders", "ingress"]]
+                        },
+                        {
+                            "note": "Three services hear the event. Tickets reserves the ticket, expiration starts the timer, and payments keeps a copy of the order.",
+                            "paths": [
+                                ["nats", "tickets"],
+                                ["nats", "expiration", "redis"],
+                                ["nats", "payments"]
+                            ]
+                        },
+                        {
+                            "note": "The buyer pays, and payments charges the card through Stripe.",
+                            "paths": [["ingress", "payments", "stripe"]]
+                        },
+                        {
+                            "note": "Stripe confirms the charge.",
+                            "paths": [["stripe", "payments"]]
+                        },
+                        {
+                            "note": "Payments publishes payment:created and replies to the buyer.",
+                            "paths": [
+                                ["payments", "nats"],
+                                ["payments", "ingress"]
+                            ]
+                        },
+                        {
+                            "note": "Orders hears it and marks the order complete.",
+                            "paths": [["nats", "orders"]]
+                        }
+                    ]
+                }
             },
             "headline": "Five services, one event bus, no shared database.",
             "problem": [
@@ -1310,7 +1494,36 @@
                         "to": "nat",
                         "label": "egress"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a release",
+                    "steps": [
+                        {
+                            "note": "GitHub Actions builds the image and pushes it to ECR.",
+                            "paths": [["actions", "ecr"]]
+                        },
+                        {
+                            "note": "Ansible sets up the web server and installs Docker.",
+                            "paths": [["ansible", "web"]]
+                        },
+                        {
+                            "note": "The web server pulls the latest image and runs it on port 80.",
+                            "paths": [["ecr", "web"]]
+                        },
+                        {
+                            "note": "Ansible sets up Prometheus and Grafana on the private server.",
+                            "paths": [["ansible", "monitoring"]]
+                        },
+                        {
+                            "note": "A visitor arrives through Cloudflare.",
+                            "paths": [["cloudflare", "web"]]
+                        },
+                        {
+                            "note": "The page goes back the same way.",
+                            "paths": [["web", "cloudflare"]]
+                        }
+                    ]
+                }
             },
             "headline": "Three servers, two subnets, zero clicks in the console.",
             "problem": [

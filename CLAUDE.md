@@ -104,7 +104,11 @@ Each case study's `diagram` in `projects.json` is laid out on a `cols × rows` g
 - Edges are routed automatically: vertical curves between rows, a straight line between same-row boxes when the gap is wide enough (`STRAIGHT_MIN_GAP`), otherwise an over/under loop. `async: true` edges are amber dashes that flow for a few seconds when the diagram appears, and `both: true` adds a second arrowhead.
 - `zones` draw labelled dashed boundaries (a host, a cluster, a subnet), and `inset` nests one zone inside another.
 
-Labels have no collision detection; positions in the data are tuned by hand so labels don't overlap. Check a diagram visually after editing it. The test enforces that no two nodes share a grid cell and that every edge references an existing node id. `DiagramReveal` holds the diagram hidden until it scrolls into view (IntersectionObserver) and renders it fully drawn when JS is unavailable.
+`diagram.trace` is the request that plays through the drawing: a title and steps, each with a caption (`note`) and `paths` of node ids. A dot travels each path, and several paths in one step move together. `planTrace()` finds the arrow for every hop. A hop against a one-way arrow is a reply and turns green. Write a trace from what the project's code does, not from the drawing.
+
+`DiagramTrace` (`diagram-trace.tsx`, a client component) plays it once when the diagram is on screen. That takes longer than five seconds, so its Pause button is required. The SVG is server-rendered and never renders again, so the script changes it directly: it moves the `data-dot` elements and sets `data-live` on what is in use, and `globals.css` does the rest. It scrolls the drawing sideways to keep up with the dot, but it scrolls the page only after the visitor presses a control. Under reduced motion nothing starts by itself and each step lights up without travel. Without JavaScript the captions are listed.
+
+Labels have no collision detection; positions in the data are tuned by hand so labels don't overlap. Check a diagram visually after editing it. The test enforces that no two nodes share a grid cell and that every edge references an existing node id, and that every hop of a trace has an arrow. `DiagramReveal` holds the diagram hidden until it scrolls into view (IntersectionObserver) and renders it fully drawn when JS is unavailable.
 
 ### Icons
 

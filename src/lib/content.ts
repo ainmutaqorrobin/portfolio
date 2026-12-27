@@ -45,6 +45,17 @@ export type DiagramZone = {
     inset?: number
 }
 
+/**
+ * The order things happen in, played as a dot moving along the arrows. Each
+ * path lists node ids, and every neighbouring pair needs an arrow between
+ * them. Going against an arrow is a reply. Several paths in one step move at
+ * the same time.
+ */
+export type DiagramTraceData = {
+    title: string
+    steps: { note: string; paths: string[][] }[]
+}
+
 export type Diagram = {
     title: string
     cols: number
@@ -52,6 +63,7 @@ export type Diagram = {
     zones?: DiagramZone[]
     nodes: DiagramNode[]
     edges: DiagramEdge[]
+    trace: DiagramTraceData
 }
 
 export type CaseStudy = {
