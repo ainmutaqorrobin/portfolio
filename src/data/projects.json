@@ -16,7 +16,7 @@
         ],
         "status": "live",
         "githubRepo": "",
-        "hostedLink": "https://smokehouse.mutaqorrobin.online",
+        "hostedLink": "https://smokehouse.robin.my",
         "image": "/work/smokehouse.png",
         "plain": {
             "summary": "A redesigned landing page for a 1937 country house hotel that loads fast and puts WhatsApp one tap away.",
@@ -258,7 +258,7 @@
         ],
         "status": "live",
         "githubRepo": "https://github.com/ainmutaqorrobin/book-review-platform",
-        "hostedLink": "https://book-review.mutaqorrobin.online",
+        "hostedLink": "https://book-review.robin.my",
         "image": "/work/book-review.png",
         "plain": {
             "summary": "A book review site where every review gets a summary, a mood and topic tags written for it automatically.",
