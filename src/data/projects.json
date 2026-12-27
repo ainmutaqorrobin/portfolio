@@ -3,7 +3,6 @@
         "slug": "book-review-platform",
         "name": "Book Review Platform",
         "date": "2025",
-        "featured": true,
         "stack": [
             "Next.js",
             "Express",
@@ -18,6 +17,12 @@
         "githubRepo": "https://github.com/ainmutaqorrobin/book-review-platform",
         "hostedLink": "https://book-review.mutaqorrobin.online",
         "image": "/work/book-review.png",
+        "plain": {
+            "summary": "A book review site where every review gets a summary, a mood and topic tags written for it automatically.",
+            "what": "Readers post reviews of books. Each review is saved the moment it is sent. A few seconds later the site adds a short summary, the overall mood and topic tags by itself.",
+            "who": "Any business that collects reviews, feedback or support messages and wants them summarised and sorted without someone reading every one.",
+            "did": "All of it: the website, the server and database, the AI step that runs in the background, and the hosting."
+        },
         "tagline": "Reviews save instantly, and a BullMQ worker adds AI summaries, sentiment and tags in the background.",
         "summary": [
             "A full-stack book review platform where reviews save instantly while AI enrichment happens asynchronously, so the user never waits on a model call.",
@@ -220,15 +225,55 @@
                         "to": "mastra",
                         "label": "enrich"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a review",
+                    "steps": [
+                        {
+                            "note": "A reader sends a review, and nginx passes it to the API.",
+                            "paths": [["browser", "nginx", "backend"]]
+                        },
+                        {
+                            "note": "The API saves the review straight away, marked as pending.",
+                            "paths": [["backend", "db"]]
+                        },
+                        {
+                            "note": "It puts an AI job in the queue.",
+                            "paths": [["backend", "redis"]]
+                        },
+                        {
+                            "note": "The reader gets a reply. Nobody waits for the AI.",
+                            "paths": [["backend", "nginx", "browser"]]
+                        },
+                        {
+                            "note": "In the background, the worker picks up the job.",
+                            "paths": [["redis", "worker"]]
+                        },
+                        {
+                            "note": "It sends the review to the AI.",
+                            "paths": [["worker", "mastra"]]
+                        },
+                        {
+                            "note": "The summary, mood and tags come back and are saved.",
+                            "paths": [["mastra", "worker", "db"]]
+                        },
+                        {
+                            "note": "The page keeps asking for news. This time the review is ready.",
+                            "paths": [["browser", "nginx", "backend", "db"]]
+                        },
+                        {
+                            "note": "The finished review appears on the page.",
+                            "paths": [["db", "backend", "nginx", "browser"]]
+                        }
+                    ]
+                }
             }
         }
     },
     {
         "slug": "ai-notes",
-        "name": "AI-Powered Notes with RAG",
+        "name": "AI Notes",
         "date": "2025",
-        "featured": false,
         "stack": [
             "Next.js",
             "Convex",
@@ -242,16 +287,23 @@
         "githubRepo": "https://github.com/ainmutaqorrobin/AI-notes",
         "hostedLink": "https://ai-notes-vert.vercel.app/",
         "image": "/work/ai-notes.png",
+        "plain": {
+            "summary": "A notes app that answers questions from your own notes and shows which notes it used.",
+            "what": "You write notes as usual. Then you ask a question in plain words and get an answer taken from your own notes, with links to the notes it came from. If nothing matches, it says so instead of guessing.",
+            "who": "Anyone with more notes than they can reread. The same idea works for a company's manuals, policies or support articles.",
+            "did": "All of it: the app, the sign-in, the search that finds the right notes, and the AI answers.",
+            "tryNote": "You need a free account to write notes."
+        },
         "tagline": "Create notes, then ask questions about them through retrieval-augmented generation with OpenAI, with real-time sync on Convex.",
         "summary": [
-            "Note AI is an intelligent note-taking application powered by AI, with real-time sync backed by Convex.",
+            "AI Notes is an intelligent note-taking application powered by AI, with real-time sync backed by Convex.",
             "It lets users create and manage notes, then ask questions about them using retrieval-augmented generation with OpenAI."
         ],
         "caseStudy": {
             "headline": "Ask your notes, not the internet.",
             "problem": [
                 "Notes pile up faster than anyone rereads them, and keyword search only finds what you remember wording exactly.",
-                "Note AI embeds every note the moment it's saved, so you can ask a question in plain language and get an answer from your own notes. Each answer links back to the notes it came from, and when nothing matches it simply says it can't find that."
+                "AI Notes embeds every note the moment it's saved, so you can ask a question in plain language and get an answer from your own notes. Each answer links back to the notes it came from, and when nothing matches it simply says it can't find that."
             ],
             "stackGroups": [
                 {
@@ -426,7 +478,40 @@
                         "to": "vectors",
                         "label": "vector search"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a question",
+                    "steps": [
+                        {
+                            "note": "You ask a question. It goes to the chat endpoint with your sign-in token.",
+                            "paths": [["app", "chat"]]
+                        },
+                        {
+                            "note": "The model reads the question.",
+                            "paths": [["chat", "gpt"]]
+                        },
+                        {
+                            "note": "It asks for a search of your notes.",
+                            "paths": [["gpt", "chat"]]
+                        },
+                        {
+                            "note": "The search text becomes a vector and is compared with your notes only.",
+                            "paths": [["chat", "related", "vectors"]]
+                        },
+                        {
+                            "note": "Notes that score above 0.3 come back.",
+                            "paths": [["vectors", "related", "chat"]]
+                        },
+                        {
+                            "note": "The model reads those notes.",
+                            "paths": [["chat", "gpt"]]
+                        },
+                        {
+                            "note": "The answer streams to your screen, with links to the notes it used.",
+                            "paths": [["gpt", "chat", "app"]]
+                        }
+                    ]
+                }
             }
         }
     },
@@ -434,7 +519,6 @@
         "slug": "bunship",
         "name": "bunship",
         "date": "2026",
-        "featured": true,
         "stack": [
             "Bun",
             "TypeScript",
@@ -448,6 +532,7 @@
         "githubRepo": "https://github.com/ainmutaqorrobin/bunship",
         "hostedLink": "https://www.npmjs.com/package/create-bunship",
         "command": "bun create bunship",
+        "note": "845 downloads on npm in the 30 days to 25 Dec 2026.",
         "tagline": "Scaffolds production-ready Bun monorepos using each framework's official scaffolder.",
         "summary": [
             "A CLI that scaffolds production-ready Bun monorepos by orchestrating each framework's official scaffolder non-interactively, so generated code always matches upstream instead of drifting from a hand-maintained template.",
@@ -679,7 +764,44 @@
                         "from": "tooling",
                         "to": "repo"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a run",
+                    "steps": [
+                        {
+                            "note": "You answer the prompts. They become one checked config.",
+                            "paths": [["you", "resolve"]]
+                        },
+                        {
+                            "note": "The config goes to the pipeline, which runs its steps in order.",
+                            "paths": [["resolve", "pipeline"]]
+                        },
+                        {
+                            "note": "The official scaffolders for the apps you picked run at the same time.",
+                            "paths": [
+                                ["pipeline", "web"],
+                                ["pipeline", "mobile"],
+                                ["pipeline", "api"]
+                            ]
+                        },
+                        {
+                            "note": "Each app lands in its own folder of the monorepo.",
+                            "paths": [
+                                ["web", "repo"],
+                                ["mobile", "repo"],
+                                ["api", "repo"]
+                            ]
+                        },
+                        {
+                            "note": "Linting, formatting, Docker and CI go on top, then the first commit is made.",
+                            "paths": [["pipeline", "tooling", "repo"]]
+                        },
+                        {
+                            "note": "The run ends with a report of what was created.",
+                            "paths": [["pipeline", "manifest"]]
+                        }
+                    ]
+                }
             }
         }
     },
@@ -687,7 +809,6 @@
         "slug": "appctl",
         "name": "appctl",
         "date": "2026",
-        "featured": true,
         "stack": ["Bash", "Nginx", "Docker", "Let's Encrypt"],
         "status": "live",
         "githubRepo": "https://github.com/ainmutaqorrobin/appctl",
@@ -896,7 +1017,36 @@
                         "from": "block",
                         "to": "api"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a new app",
+                    "steps": [
+                        {
+                            "note": "appctl add takes the next free port and writes it in the registry.",
+                            "paths": [["appctl", "registry"]]
+                        },
+                        {
+                            "note": "It writes an HTTP server block, tests it and reloads nginx.",
+                            "paths": [["appctl", "block"]]
+                        },
+                        {
+                            "note": "certbot gets the certificate from Let's Encrypt.",
+                            "paths": [["certbot", "block"]]
+                        },
+                        {
+                            "note": "appctl rewrites the block for HTTPS, then tests and reloads again.",
+                            "paths": [["appctl", "block"]]
+                        },
+                        {
+                            "note": "Now a visitor opens the domain, and nginx sends them to the right app.",
+                            "paths": [["internet", "nginx", "block", "app"]]
+                        },
+                        {
+                            "note": "The page goes back the same way.",
+                            "paths": [["app", "block", "nginx", "internet"]]
+                        }
+                    ]
+                }
             }
         }
     },
@@ -904,7 +1054,6 @@
         "slug": "ticketing-app",
         "name": "Ticketing App",
         "date": "2025",
-        "featured": false,
         "stack": [
             "Next.js",
             "Node.js",
@@ -1073,7 +1222,51 @@
                         "to": "redis",
                         "label": "delayed job"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow an order",
+                    "steps": [
+                        {
+                            "note": "An order comes in, and ingress sends it to the orders service.",
+                            "paths": [["ingress", "orders"]]
+                        },
+                        {
+                            "note": "Orders saves it with a 15-minute limit and publishes order:created.",
+                            "paths": [["orders", "nats"]]
+                        },
+                        {
+                            "note": "The buyer gets a reply without waiting for the other services.",
+                            "paths": [["orders", "ingress"]]
+                        },
+                        {
+                            "note": "Three services hear the event. Tickets reserves the ticket, expiration starts the timer, and payments keeps a copy of the order.",
+                            "paths": [
+                                ["nats", "tickets"],
+                                ["nats", "expiration", "redis"],
+                                ["nats", "payments"]
+                            ]
+                        },
+                        {
+                            "note": "The buyer pays, and payments charges the card through Stripe.",
+                            "paths": [["ingress", "payments", "stripe"]]
+                        },
+                        {
+                            "note": "Stripe confirms the charge.",
+                            "paths": [["stripe", "payments"]]
+                        },
+                        {
+                            "note": "Payments publishes payment:created and replies to the buyer.",
+                            "paths": [
+                                ["payments", "nats"],
+                                ["payments", "ingress"]
+                            ]
+                        },
+                        {
+                            "note": "Orders hears it and marks the order complete.",
+                            "paths": [["nats", "orders"]]
+                        }
+                    ]
+                }
             },
             "headline": "Five services, one event bus, no shared database.",
             "problem": [
@@ -1158,7 +1351,6 @@
         "slug": "devops-capstone",
         "name": "DevOps Capstone (AWS)",
         "date": "2026",
-        "featured": false,
         "stack": [
             "Terraform",
             "Ansible",
@@ -1172,10 +1364,10 @@
         "githubRepo": "https://github.com/ainmutaqorrobin/devops-bootcamp-project",
         "hostedLink": "https://ainmutaqorrobin.github.io/devops-bootcamp-project/",
         "command": "terraform apply",
-        "tagline": "A VPC with public and private subnets: Terraform, Ansible, Docker, Prometheus + Grafana, and a Cloudflare Tunnel instead of public ingress.",
+        "tagline": "A VPC with public and private subnets: Terraform, Ansible, Docker, Prometheus + Grafana, and a Cloudflare Tunnel.",
         "summary": [
             "A capstone project provisioning an AWS VPC with public and private subnets end to end: Terraform for the infrastructure, Ansible for configuration, Docker for the workload.",
-            "Prometheus and Grafana handle monitoring, a Cloudflare Tunnel provides secure access without exposing public ingress, and GitHub Actions publishes the documentation site. The AWS resources have since been torn down."
+            "Prometheus and Grafana run on a server in the private subnet, a Cloudflare Tunnel provides secure access, and GitHub Actions publishes the documentation site. The AWS resources have since been torn down."
         ],
         "caseStudy": {
             "diagram": {
@@ -1211,7 +1403,7 @@
                         "id": "ecr",
                         "name": "ECR",
                         "detail": "app image · scan on push",
-                        "col": 1.5,
+                        "col": 1,
                         "row": 0,
                         "kind": "store"
                     },
@@ -1219,7 +1411,7 @@
                         "id": "cloudflare",
                         "name": "Cloudflare",
                         "detail": "DNS · Tunnel",
-                        "col": 3,
+                        "col": 2,
                         "row": 0,
                         "kind": "external"
                     },
@@ -1227,6 +1419,14 @@
                         "id": "ssm",
                         "name": "SSM",
                         "detail": "Session Manager on every instance",
+                        "col": 3,
+                        "row": 0,
+                        "kind": "external"
+                    },
+                    {
+                        "id": "computer",
+                        "name": "my computer",
+                        "detail": "runs Terraform and Ansible",
                         "col": 4,
                         "row": 0,
                         "kind": "external"
@@ -1235,7 +1435,7 @@
                         "id": "web",
                         "name": "web server",
                         "detail": "t3.micro · 10.0.0.5 · EIP · app on :80",
-                        "col": 2,
+                        "col": 1,
                         "row": 1,
                         "highlight": true
                     },
@@ -1245,13 +1445,6 @@
                         "detail": "egress for the private subnet",
                         "col": 4,
                         "row": 1
-                    },
-                    {
-                        "id": "ansible",
-                        "name": "ansible controller",
-                        "detail": "t3.micro · 10.0.0.135",
-                        "col": 1,
-                        "row": 2
                     },
                     {
                         "id": "monitoring",
@@ -1278,36 +1471,60 @@
                         "label": "DNS / tunnel"
                     },
                     {
+                        "from": "computer",
+                        "to": "ssm",
+                        "label": "ansible"
+                    },
+                    {
                         "from": "ssm",
                         "to": "web",
-                        "label": "shell"
-                    },
-                    {
-                        "from": "ansible",
-                        "to": "web",
                         "label": "configure"
                     },
                     {
-                        "from": "ansible",
+                        "from": "ssm",
                         "to": "monitoring",
                         "label": "configure"
-                    },
-                    {
-                        "from": "monitoring",
-                        "to": "web",
-                        "label": "scrape :9100"
                     },
                     {
                         "from": "monitoring",
                         "to": "nat",
                         "label": "egress"
                     }
-                ]
+                ],
+                "trace": {
+                    "title": "Follow a release",
+                    "steps": [
+                        {
+                            "note": "GitHub Actions builds the image and pushes it to ECR.",
+                            "paths": [["actions", "ecr"]]
+                        },
+                        {
+                            "note": "Ansible runs on my computer. It reaches the web server through Session Manager and installs Docker.",
+                            "paths": [["computer", "ssm", "web"]]
+                        },
+                        {
+                            "note": "The web server pulls the latest image and runs it on port 80.",
+                            "paths": [["ecr", "web"]]
+                        },
+                        {
+                            "note": "The same way, Ansible sets up Prometheus and Grafana on the private server.",
+                            "paths": [["computer", "ssm", "monitoring"]]
+                        },
+                        {
+                            "note": "A visitor arrives through Cloudflare.",
+                            "paths": [["cloudflare", "web"]]
+                        },
+                        {
+                            "note": "The page goes back the same way.",
+                            "paths": [["web", "cloudflare"]]
+                        }
+                    ]
+                }
             },
-            "headline": "Three servers, two subnets, zero clicks in the console.",
+            "headline": "Two servers, two subnets, zero clicks in the console.",
             "problem": [
                 "The bootcamp's final brief was to design, provision, configure, deploy, monitor and document a complete system, and to do it reproducibly instead of clicking around the AWS console.",
-                "Terraform builds the network and servers and writes the Ansible inventory. Ansible configures every box and runs the app from ECR. Prometheus and Grafana watch the web server from the private subnet."
+                "Terraform builds the network and servers and writes the Ansible inventory. Ansible configures both servers and runs the app from ECR. Prometheus and Grafana run on their own server in the private subnet."
             ],
             "stackGroups": [
                 {
@@ -1320,7 +1537,7 @@
                 },
                 {
                     "label": "compute",
-                    "items": "3 × t3.micro · Ubuntu 24.04 · ap-southeast-1"
+                    "items": "2 × t3.micro · Ubuntu 24.04 · ap-southeast-1"
                 },
                 {
                     "label": "observability",
@@ -1328,32 +1545,32 @@
                 }
             ],
             "flow": {
-                "title": "From nothing to monitored",
+                "title": "From nothing to running",
                 "states": [
                     "terraform apply",
                     "inventory.ini",
                     "ansible-playbook",
                     "docker run",
-                    "scraped"
+                    "monitoring up"
                 ],
                 "steps": [
-                    "terraform apply builds the VPC, both subnets, the internet and NAT gateways, three Ubuntu servers and the ECR repository, with state kept in S3.",
-                    "Terraform renders inventory.ini from a template with each server's IP, the SSH key and the ECR repository URI.",
-                    "The playbook applies common to every host (AWS CLI, timezone, SSM agent), then docker and webapp to the web server, and docker and monitoring to the monitoring server.",
+                    "terraform apply builds the VPC, both subnets, the internet and NAT gateways, two Ubuntu servers and the ECR repository, with state kept in S3.",
+                    "Terraform renders inventory.ini from a template with each server's instance ID, the SSH key and the ECR repository URI.",
+                    "The playbook applies common to both hosts (AWS CLI, timezone, SSM agent), then docker and webapp to the web server, and docker and monitoring to the monitoring server.",
                     "The web server pulls the latest image from ECR and runs it on port 80.",
-                    "Prometheus on the private monitoring server scrapes the web server at 10.0.0.5:9100, with Grafana on top."
+                    "Prometheus and Grafana start as containers on the private monitoring server."
                 ]
             },
             "decisions": [
                 {
                     "tag": "private by default",
                     "title": "Only the web server is public",
-                    "body": "The Ansible controller and the monitoring server live in the private subnet and reach the internet only outwards, through a NAT gateway."
+                    "body": "The monitoring server lives in the private subnet and reaches the internet only outwards, through a NAT gateway."
                 },
                 {
                     "tag": "infra writes config",
                     "title": "The inventory is generated",
-                    "body": "Terraform renders the Ansible inventory from the resources it just created, so the playbook can never point at a stale IP."
+                    "body": "Terraform renders the Ansible inventory from the resources it just created, so the playbook can never point at a server that is gone."
                 },
                 {
                     "tag": "no bastion",

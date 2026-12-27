@@ -11,14 +11,15 @@ import {
 } from '@/components/ui'
 import { ResumeLink } from '@/components/resume-link'
 import { siteProfile } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 import { cn } from '@/lib/utils'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'Experience',
     description:
         'Work history, education and certifications of Ain Mutaqorrobin, software engineer in Kuala Lumpur.',
-    alternates: { canonical: '/experience' },
-}
+    path: '/experience',
+})
 
 export default function ExperiencePage() {
     const { workExperience, education, certifications } = siteProfile
@@ -43,7 +44,7 @@ export default function ExperiencePage() {
                     className="reveal flex flex-wrap items-center gap-x-5 gap-y-3"
                     style={reveal(3)}
                 >
-                    <ResumeLink className={buttonPrimary}>
+                    <ResumeLink className={buttonPrimary} place="experience">
                         Download resume (PDF, {siteProfile.resume.pages} pages)
                     </ResumeLink>
                 </div>
@@ -64,9 +65,6 @@ export default function ExperiencePage() {
                                 )}
                             >
                                 {job.period}
-                            </span>
-                            <span className="text-xs text-faint">
-                                {job.location}
                             </span>
                             {index === 0 ? (
                                 <span className="mt-1 self-start border border-accent px-2 py-1 text-[11px] text-accent">

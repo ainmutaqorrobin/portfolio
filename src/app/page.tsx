@@ -1,25 +1,21 @@
+import { LayerStack } from '@/components/home/layer-stack'
+import { HowItWorks } from '@/components/services/how-it-works'
+import { ServiceCards } from '@/components/services/service-cards'
 import { NavLink } from '@/components/site/nav-link'
 import { PageTransition } from '@/components/site/page-transition'
+import { StartProjectCta } from '@/components/site/start-project-cta'
 import {
     buttonGhost,
     buttonPrimary,
-    Eyebrow,
     Cursor,
     PlusList,
     reveal,
-    SectionLabel,
+    SectionHeading,
     SplitSection,
 } from '@/components/ui'
-import { ResumeLink } from '@/components/resume-link'
-import { ProjectShot } from '@/components/work/project-shot'
-import {
-    siteDescription,
-    siteProfile,
-    siteProjects,
-    siteUrl,
-    statusLabel,
-} from '@/lib/content'
-import { cn } from '@/lib/utils'
+import { LiveProjects } from '@/components/work/live-projects'
+import { track, trackEvent } from '@/lib/analytics'
+import { siteDescription, siteProfile, siteUrl } from '@/lib/content'
 
 const structuredData = {
     '@context': 'https://schema.org',
@@ -53,8 +49,7 @@ const structuredData = {
 }
 
 export default function HomePage() {
-    const [current, ...past] = siteProfile.workExperience
-    const featured = siteProjects.filter((project) => project.featured)
+    const { name, role, city, headline, tagline, status, dayJob } = siteProfile
 
     return (
         <PageTransition>
@@ -65,69 +60,113 @@ export default function HomePage() {
                 }}
             />
 
-            <section className="flex flex-col gap-7 pt-[clamp(56px,10vw,112px)] pb-16">
-                <Eyebrow className="reveal" style={reveal(0)}>
-                    Hi, I'm
-                </Eyebrow>
-                <h1
-                    style={reveal(1)}
-                    className="reveal font-mono text-[clamp(40px,8.6vw,120px)] leading-[0.95] font-extrabold tracking-[-0.05em]"
-                >
-                    AIN
-                    <br />
-                    MUTAQORROBIN
-                    <Cursor />
-                </h1>
-                <div
-                    style={reveal(2)}
-                    className="reveal flex flex-wrap gap-x-7 gap-y-2 font-mono text-[13px] text-dim"
-                >
-                    <span>{siteProfile.role}</span>
-                    <span>{siteProfile.location}</span>
-                    <span>{siteProfile.timezone}</span>
-                    <span className="text-accent">● open to work</span>
+            {/*
+              The offer is the biggest thing on the page. The name sits in the
+              label above it, and again in the header. The drawing beside it
+              says the same thing as a picture: on wide screens it sits to the
+              right, on phones under the buttons.
+            */}
+            <section className="grid items-center gap-x-10 gap-y-12 pt-[clamp(48px,9vw,104px)] pb-16 lg:grid-cols-[minmax(0,1fr)_auto]">
+                <div className="flex flex-col gap-7">
+                    <p
+                        className="reveal flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[13px] text-dim"
+                        style={reveal(0)}
+                    >
+                        <span>{name}</span>
+                        {/* On the narrowest screens the role wraps, so its dot goes. */}
+                        <span
+                            aria-hidden
+                            className="text-faint max-[22.5rem]:hidden"
+                        >
+                            ·
+                        </span>
+                        <span>{role}</span>
+                        {/* The city is dropped on phones, where the line would wrap. */}
+                        <span aria-hidden className="text-faint max-sm:hidden">
+                            ·
+                        </span>
+                        <span className="max-sm:hidden">{city}</span>
+                        <span className="text-accent">
+                            <span aria-hidden>● </span>
+                            {status}
+                        </span>
+                    </p>
+                    <h1
+                        className="reveal max-w-[15ch] font-mono text-[clamp(38px,10.2vw,76px)] leading-[1.02] font-extrabold tracking-[-0.05em] text-balance lg:text-[58px] xl:text-[64px]"
+                        style={reveal(1)}
+                    >
+                        {headline}
+                        <Cursor />
+                    </h1>
+                    <p
+                        className="reveal max-w-2xl text-[clamp(18px,2.2vw,23px)] leading-snug text-body lg:text-[21px]"
+                        style={reveal(2)}
+                    >
+                        {tagline}
+                    </p>
+                    <div
+                        className="reveal flex flex-wrap gap-3"
+                        style={reveal(3)}
+                    >
+                        <NavLink
+                            href="/contact"
+                            className={buttonPrimary}
+                            {...track(trackEvent.startProject, {
+                                place: 'hero',
+                            })}
+                        >
+                            Start a project
+                        </NavLink>
+                        <NavLink href="/work" className={buttonGhost}>
+                            See the work
+                        </NavLink>
+                    </div>
                 </div>
-                <p
-                    style={reveal(3)}
-                    className="reveal max-w-3xl text-[clamp(18px,2.2vw,24px)] leading-snug"
-                >
-                    {siteProfile.tagline}
-                </p>
-                <div style={reveal(4)} className="reveal flex flex-wrap gap-3">
-                    <NavLink href="/work" className={buttonPrimary}>
-                        See my work
-                    </NavLink>
-                    <NavLink href="/contact" className={buttonGhost}>
-                        Get in touch
-                    </NavLink>
-                    <ResumeLink className={buttonGhost}>
-                        Download resume
-                    </ResumeLink>
-                </div>
+                <LayerStack />
             </section>
 
-            <SplitSection
-                order={5}
-                label={
-                    <>
-                        Currently
-                        <span className="mt-2 block text-lg font-semibold text-fg">
-                            Since {current.period.replace(' - Present', '')}
-                        </span>
-                        <span className="mt-2 block text-xs text-faint">
-                            {current.location}
-                        </span>
-                    </>
-                }
+            <section
+                className="reveal flex flex-col gap-7 border-t border-line py-14"
+                style={reveal(4)}
             >
-                <div className="flex flex-col gap-3">
-                    <h3 className="text-[22px] font-semibold">
-                        {current.company},{' '}
-                        <span className="font-normal text-faint">
-                            {current.role}
-                        </span>
-                    </h3>
-                    <PlusList items={current.highlights.slice(0, 3)} />
+                <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+                    <SectionHeading label="Services">
+                        Four things I can build for you.
+                    </SectionHeading>
+                    <NavLink
+                        href="/services"
+                        className="flex min-h-11 items-center font-mono text-[13px] hover:text-accent"
+                    >
+                        All services →
+                    </NavLink>
+                </div>
+                <ServiceCards />
+            </section>
+
+            <section
+                className="reveal flex flex-col gap-7 border-t border-line py-14"
+                style={reveal(5)}
+            >
+                <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+                    <SectionHeading label="Live work">
+                        Two apps you can try right now.
+                    </SectionHeading>
+                    <NavLink
+                        href="/work"
+                        className="flex min-h-11 items-center font-mono text-[13px] hover:text-accent"
+                    >
+                        All work →
+                    </NavLink>
+                </div>
+                <LiveProjects place="home" />
+            </section>
+
+            <SplitSection order={6} label="At my day job">
+                <div className="flex flex-col gap-5">
+                    <p className="max-w-2xl text-lg leading-relaxed text-body">
+                        {dayJob.note}
+                    </p>
+                    <PlusList items={dayJob.lines} />
                     <NavLink
                         href="/experience"
                         className="flex min-h-11 items-center self-start font-mono text-[13px] text-accent"
@@ -137,95 +176,9 @@ export default function HomePage() {
                 </div>
             </SplitSection>
 
-            <section
-                style={reveal(6)}
-                className="reveal flex flex-col gap-6 border-t border-line py-14"
-            >
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <SectionLabel>Featured work</SectionLabel>
-                    <NavLink
-                        href="/work"
-                        className="flex min-h-11 items-center font-mono text-[13px] hover:text-accent"
-                    >
-                        All {siteProjects.length} projects →
-                    </NavLink>
-                </div>
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-px border border-line bg-line">
-                    {featured.map((project) => (
-                        <NavLink
-                            key={project.slug}
-                            href={`/work/${project.slug}`}
-                            className="group flex min-h-72 flex-col gap-4 bg-ink p-7 transition-colors hover:bg-ink-2"
-                        >
-                            <div className="flex justify-between font-mono text-xs text-faint">
-                                <span>{project.date}</span>
-                                <span className="text-ok">
-                                    {statusLabel[project.status]}
-                                </span>
-                            </div>
-                            <h3 className="font-mono text-xl font-semibold group-hover:text-accent">
-                                {project.name}
-                            </h3>
-                            {project.image ? (
-                                <ProjectShot
-                                    project={project}
-                                    sizes="(min-width: 1024px) 340px, 90vw"
-                                    className="aspect-16/10"
-                                />
-                            ) : project.command ? (
-                                <code className="bg-ink-2 px-3 py-2.5 font-mono text-[13px] text-body">
-                                    <span className="text-faint">$</span>{' '}
-                                    {project.command}
-                                </code>
-                            ) : null}
-                            <p className="text-[15px] leading-relaxed text-dim">
-                                {project.tagline}
-                            </p>
-                            <span className="mt-auto font-mono text-xs text-faint group-hover:text-accent">
-                                {project.stack.slice(0, 3).join(' · ')} →
-                            </span>
-                        </NavLink>
-                    ))}
-                </div>
-            </section>
+            <HowItWorks order={6} />
 
-            <section
-                style={reveal(7)}
-                className="reveal flex flex-col gap-5 border-t border-line py-14 font-mono text-sm"
-            >
-                <SectionLabel>Career</SectionLabel>
-                <ol className="flex flex-col gap-2.5 leading-relaxed">
-                    {[current, ...past].map((job, index) => (
-                        <li
-                            key={job.company}
-                            className="flex flex-wrap gap-x-5 gap-y-1"
-                        >
-                            <span
-                                className={cn(
-                                    'flex-[0_0_190px]',
-                                    index === 0 ? 'text-accent' : 'text-faint'
-                                )}
-                            >
-                                {job.period}
-                            </span>
-                            <span
-                                className={cn(
-                                    'min-w-0 flex-[1_1_360px]',
-                                    index === 0 ? 'text-fg' : 'text-body'
-                                )}
-                            >
-                                {job.company} · {job.role}
-                            </span>
-                        </li>
-                    ))}
-                </ol>
-                <NavLink
-                    href="/experience"
-                    className="flex min-h-11 items-center self-start text-accent"
-                >
-                    Full experience →
-                </NavLink>
-            </section>
+            <StartProjectCta place="home-end" order={6} />
         </PageTransition>
     )
 }

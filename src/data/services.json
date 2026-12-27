@@ -1,0 +1,81 @@
+{
+    "intro": "Four kinds of work. Each one comes with the servers, the releases and the monitoring, so what I build goes live and stays up.",
+    "services": [
+        {
+            "id": "mobile-app",
+            "title": "Build your mobile app.",
+            "promise": "iPhone and Android from one codebase, published to both stores.",
+            "proof": "I lead the mobile team on a marketplace app with 100+ screens: 28 versions sent to testers in six months.",
+            "links": [{ "label": "My experience", "href": "/experience" }]
+        },
+        {
+            "id": "web-app",
+            "title": "Build your web app.",
+            "promise": "Customer portals, dashboards and internal tools.",
+            "proof": "Book Review Platform and AI Notes are both live, so you can open them and try them.",
+            "links": [
+                {
+                    "label": "Book Review Platform",
+                    "href": "/work/book-review-platform"
+                },
+                { "label": "AI Notes", "href": "/work/ai-notes" }
+            ]
+        },
+        {
+            "id": "existing-system",
+            "title": "Add to what you already have.",
+            "promise": "New features, fixes and speed for an existing system.",
+            "proof": "On live products at my day job I built the Singpass ID check, the staff admin site and the referral rewards system.",
+            "links": [{ "label": "My experience", "href": "/experience" }]
+        },
+        {
+            "id": "ai",
+            "title": "Put AI to work in your product.",
+            "promise": "Answers over your own content, summaries, tagging.",
+            "proof": "AI Notes answers questions from your own notes. Book Review Platform writes a summary and tags for every review.",
+            "links": [
+                { "label": "AI Notes", "href": "/work/ai-notes" },
+                {
+                    "label": "Book Review Platform",
+                    "href": "/work/book-review-platform"
+                }
+            ]
+        }
+    ],
+    "included": [
+        {
+            "title": "Servers",
+            "text": "Set up and running in a cloud account that is in your name."
+        },
+        {
+            "title": "Releases",
+            "text": "Published to the App Store, Google Play and the web."
+        },
+        {
+            "title": "Monitoring",
+            "text": "Alerts when something breaks, so it gets fixed quickly."
+        }
+    ],
+    "steps": [
+        {
+            "title": "Tell me what you need",
+            "text": "Answer three quick questions and send them on WhatsApp or by email. I reply within one working day."
+        },
+        {
+            "title": "A free first call",
+            "text": "We talk through what you want built and who will use it. It costs nothing."
+        },
+        {
+            "title": "A written scope and a fixed price",
+            "text": "You get what will be built in writing, with one fixed price, before any work starts."
+        },
+        {
+            "title": "A demo every week",
+            "text": "I take one project at a time. Every week you see what was built and say what should change."
+        },
+        {
+            "title": "Launch, then 30 days of fixes",
+            "text": "After launch I fix anything that breaks for 30 days at no charge. The code, the store accounts and the cloud accounts are in your name."
+        }
+    ]
+}

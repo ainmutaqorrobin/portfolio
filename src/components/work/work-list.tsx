@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from 'react'
 
 import { NavLink } from '@/components/site/nav-link'
 import { ProjectShot } from '@/components/work/project-shot'
+import { track, trackEvent } from '@/lib/analytics'
 import {
     statusLabel,
     statusTone,
@@ -96,7 +97,7 @@ function WorkRow({ project, order }: { project: Project; order: number }) {
                 {project.date}
             </div>
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2.5">
-                <h2 className="font-mono text-[22px] font-semibold">
+                <h3 className="font-mono text-[22px] font-semibold">
                     <NavLink
                         href={`/work/${project.slug}`}
                         className="group/title inline-flex items-baseline gap-2 decoration-accent decoration-2 underline-offset-[6px] hover:text-accent hover:underline"
@@ -109,7 +110,7 @@ function WorkRow({ project, order }: { project: Project; order: number }) {
                             →
                         </span>
                     </NavLink>
-                </h2>
+                </h3>
                 {project.command ? (
                     <code className="self-start bg-ink-2 px-3 py-2 font-mono text-[13px] text-body">
                         <span className="text-faint">$</span> {project.command}
@@ -118,6 +119,11 @@ function WorkRow({ project, order }: { project: Project; order: number }) {
                 <p className="max-w-2xl leading-relaxed text-dim">
                     {project.tagline}
                 </p>
+                {project.note ? (
+                    <p className="font-mono text-xs text-accent">
+                        {project.note}
+                    </p>
+                ) : null}
                 <p className="font-mono text-xs text-faint">
                     {project.stack.join(' · ').toLowerCase()}
                 </p>
@@ -156,6 +162,10 @@ function WorkRow({ project, order }: { project: Project; order: number }) {
                             target="_blank"
                             rel="noreferrer"
                             className="flex min-h-11 items-center underline hover:text-accent"
+                            {...track(trackEvent.demo, {
+                                project: project.slug,
+                                place: 'work',
+                            })}
                         >
                             Visit
                         </a>

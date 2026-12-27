@@ -35,6 +35,17 @@ html {
     outline-offset: 3px;
 }
 
+/*
+ * A card that is one big link (the link's ::after covers the card) draws its
+ * focus ring around the whole card, with has-focus-visible classes on the
+ * card. The link's own ring is switched off here so there is one ring, not
+ * two. It has to be plain CSS: the rule above is unlayered, so a Tailwind
+ * outline utility on the link would lose to it.
+ */
+.card-link:focus-visible {
+    outline: none;
+}
+
 @utility shell {
     margin-inline: auto;
     width: 100%;
@@ -227,8 +238,13 @@ html {
     }
 }
 
+/*
+ * The cursor blinks four times and then holds. Anything that blinks or moves
+ * by itself for more than five seconds needs a pause control (WCAG 2.2.2),
+ * and a headline should not have to compete with its own cursor.
+ */
 .cursor-block {
-    animation: blink 1.1s steps(1, end) infinite;
+    animation: blink 1.1s steps(1, end) 4;
 }
 
 @keyframes blink {
@@ -272,16 +288,125 @@ html {
     animation-delay: calc(620ms + var(--r, 0) * 140ms);
 }
 
-/* Queues and events keep moving, so async hops read at a glance. */
+/*
+ * Queues and events are amber dashes. They flow for a few seconds once the
+ * diagram is on screen, so async hops read at a glance, then rest: the same
+ * five-second limit as the cursor. Whole iterations only, so the dashes stop
+ * where they started and do not jump.
+ */
 .diagram-edge-async {
     stroke-dasharray: 6 6;
-    animation: edge-flow 1.1s linear infinite;
 }
 
 [data-diagram='shown'] .diagram-edge-async {
     animation:
         fade-in 500ms ease-out calc(260ms + var(--r, 0) * 140ms) both,
-        edge-flow 1.1s linear infinite;
+        edge-flow 1.1s linear 4;
+}
+
+/*
+ * A request playing through the diagram (diagram-trace.tsx). The script moves
+ * the dots and marks what is in use with data-live, amber for a request and
+ * green for a reply.
+ */
+[data-dot] {
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+    fill: var(--color-accent);
+}
+
+[data-dot='reply'] {
+    fill: var(--color-ok);
+}
+
+[data-live] {
+    --live: var(--color-accent);
+    --live-arrow: var(--arrow-request);
+}
+
+[data-live='reply'] {
+    --live: var(--color-ok);
+    --live-arrow: var(--arrow-reply);
+}
+
+.diagram-edge,
+.diagram-edge-async,
+.diagram-node > div,
+.diagram-node > path {
+    transition:
+        stroke 300ms ease-out,
+        stroke-width 300ms ease-out,
+        fill 300ms ease-out,
+        border-color 300ms ease-out,
+        background-color 300ms ease-out;
+}
+
+[data-edge][data-live] {
+    stroke: var(--live);
+    stroke-opacity: 1;
+    stroke-width: 2.2;
+    marker-end: var(--live-arrow);
+}
+
+[data-edge][data-live][marker-start] {
+    marker-start: var(--live-arrow);
+}
+
+.diagram-node[data-live] > div {
+    border-color: var(--live);
+    background-color: color-mix(in srgb, var(--live) 14%, var(--color-ink));
+}
+
+.diagram-node[data-live] > path {
+    stroke: var(--live);
+}
+
+/* The filled body of a database, not the line across its lid. */
+.diagram-node[data-live] > path:first-child {
+    fill: color-mix(in srgb, var(--live) 14%, var(--color-ink));
+}
+
+.trace-notes {
+    display: grid;
+}
+
+/* The old caption fades out before the new one fades in, so they never mix. */
+.trace-notes > li {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity 160ms ease-in,
+        visibility 0s 160ms;
+}
+
+.trace-notes > li[data-current] {
+    visibility: visible;
+    opacity: 1;
+    transition:
+        opacity 280ms ease-out 160ms,
+        visibility 0s 160ms;
+}
+
+/* Nothing can play without JavaScript, so every step is simply listed. */
+@media (scripting: none) {
+    .trace-bar {
+        position: static;
+    }
+
+    .trace-controls {
+        display: none;
+    }
+
+    .trace-notes {
+        gap: 8px;
+    }
+
+    .trace-notes > li {
+        grid-area: auto;
+        visibility: visible;
+        opacity: 1;
+    }
 }
 
 @keyframes diagram-pop {
@@ -336,6 +461,380 @@ html {
     }
 }
 
+/* ---------- Layer stack (home page hero) ---------- */
+
+/*
+  Four slabs drawn with CSS 3D transforms. There is no perspective, so the
+  view is isometric: a slab that sits z higher is drawn z × sin(pitch) further
+  up the screen and nothing else about it changes. That lets the labels, which
+  are ordinary HTML outside the 3D scene, follow their slabs with the same
+  arithmetic.
+*/
+.stack {
+    /* Side of a slab, its thickness, and how far the chosen one rises. */
+    --s: 150px;
+    --t: 9px;
+    --lift: 14px;
+    /* Distance between slabs when closed and when pulled apart. */
+    --gap-min: 34px;
+    --gap-max: 62px;
+    /* 0 is closed, 1 is pulled apart. The script moves it with the scroll. */
+    --explode: 0;
+    --gap: calc(
+        var(--gap-min) + (var(--gap-max) - var(--gap-min)) * var(--explode)
+    );
+    /*
+      The view. The script turns both angles a little towards the pointer and
+      keeps --sin (the sine of the pitch) and --dys (how far the right-hand
+      corner has swung up or down) in step, so the labels stay on their slabs.
+    */
+    --pitch: 58deg;
+    --spin: -45deg;
+    --sin: 0.848;
+    --dys: 0;
+    /* One slab as drawn: a diamond --w wide and --h tall (cos 58° = 0.53). */
+    --w: calc(var(--s) * 1.4143);
+    --h: calc(var(--s) * 1.4143 * 0.53);
+    /* Screen height of the middle of the stack, measured from the top. */
+    --cy: calc(
+        1.5 * var(--gap-max) * 0.848 + var(--h) / 2 + var(--lift) * 0.848 + 8px
+    );
+    --label-w: 96px;
+    /*
+      When the drawing starts to appear. It takes the place after the
+      headline, the pitch and the buttons in the page's entrance (.reveal with
+      --i: 4), so the offer is read first and the picture follows it.
+    */
+    --arrive: 300ms;
+
+    position: relative;
+    width: calc(var(--w) + var(--label-w));
+    max-width: 100%;
+    /* `backwards` hides it while it waits and leaves nothing behind after. */
+    animation: reveal 600ms var(--ease-out-expo) var(--arrive) backwards;
+}
+
+/*
+  The narrowest screens (320px: an old phone, or a laptop zoomed to 400%) get
+  a smaller slab, so the labels still fit beside it without widening the page.
+*/
+@media (width < 22.5rem) {
+    .stack {
+        --s: 132px;
+    }
+}
+
+@media (width >= 40rem) {
+    .stack {
+        --s: 180px;
+        --gap-max: 70px;
+    }
+}
+
+@media (width >= 64rem) {
+    .stack {
+        --s: 200px;
+        --t: 10px;
+        --gap-max: 78px;
+    }
+}
+
+/* Reserves the room the stack needs when fully apart, so nothing shifts. */
+.stack-stage {
+    position: relative;
+    height: calc(var(--cy) * 2 + (var(--t) - var(--lift)) * 0.848);
+}
+
+.stack-planes {
+    position: absolute;
+    top: calc(var(--cy) - var(--s) / 2);
+    left: calc((var(--w) - var(--s)) / 2);
+    width: var(--s);
+    height: var(--s);
+    transform: rotateX(var(--pitch)) rotateZ(var(--spin));
+    transform-style: preserve-3d;
+}
+
+.stack-layer,
+.stack-slab {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+/* --n counts up from the bottom slab. The stack opens around its middle. */
+.stack-layer {
+    transform: translateZ(calc((var(--n) - 1.5) * var(--gap)));
+    animation: stack-close 900ms var(--ease-out-expo)
+        calc(var(--arrive) + 150ms) backwards;
+}
+
+/* The slabs fade in apart, then come together. */
+@keyframes stack-close {
+    from {
+        transform: translateZ(calc((var(--n) - 1.5) * var(--gap-max)));
+    }
+}
+
+.stack-slab {
+    transform: translateZ(calc(var(--on, 0) * var(--lift)));
+    transition: transform 420ms var(--ease-out-expo);
+}
+
+.stack-top,
+.stack-side-l,
+.stack-side-b {
+    position: absolute;
+    border: 1px solid var(--edge, var(--color-line-strong));
+    transition:
+        background-color 280ms ease-out,
+        border-color 280ms ease-out;
+}
+
+.stack-top {
+    inset: 0;
+    background: var(--face, #1d1d1a);
+}
+
+/* The two sides that face the viewer, folded down from the left and bottom edges. */
+.stack-side-l {
+    top: 0;
+    right: 100%;
+    width: var(--t);
+    height: 100%;
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+    background: var(--side-l, #121210);
+}
+
+.stack-side-b {
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: var(--t);
+    transform-origin: center top;
+    transform: rotateX(-90deg);
+    background: var(--side-b, #181816);
+}
+
+.stack-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--art, #6b685f);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: var(--art-o, 1);
+    transition:
+        stroke 280ms ease-out,
+        opacity 280ms ease-out;
+}
+
+.stack-art .solid {
+    fill: var(--art, #6b685f);
+    stroke: none;
+}
+
+.stack-art .ok {
+    fill: var(--color-ok);
+    stroke: none;
+}
+
+/* Dashed posts from each slab down to the one below it. */
+.stack-leg {
+    position: absolute;
+    width: 1.5px;
+    height: calc(var(--gap) - var(--t));
+    transform-origin: 50% 0;
+    transform: translateZ(calc(var(--t) * -1)) rotateX(-90deg);
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--color-faint) 0 3px,
+        transparent 3px 7px
+    );
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.stack-leg-l {
+    top: 0;
+    left: 0;
+}
+
+.stack-leg-f {
+    top: 100%;
+    left: 0;
+}
+
+.stack-leg-r {
+    top: 100%;
+    left: 100%;
+}
+
+/* The chosen slab rises and turns amber. */
+.stack[data-active='0'] [data-layer='0'],
+.stack[data-active='1'] [data-layer='1'],
+.stack[data-active='2'] [data-layer='2'],
+.stack[data-active='3'] [data-layer='3'] {
+    --on: 1;
+    --edge: var(--color-accent);
+    /* The accent mixed into each face colour at 14%, 28% and 40%. */
+    --face: #3c311b;
+    --side-l: #543f16;
+    --side-b: #74551b;
+    --art: var(--color-accent);
+}
+
+/* Slabs above the chosen one turn to glass, so it can be seen whole. */
+.stack[data-active='1'] [data-layer='0'],
+.stack[data-active='2'] :is([data-layer='0'], [data-layer='1']),
+.stack[data-active='3']
+    :is([data-layer='0'], [data-layer='1'], [data-layer='2']) {
+    --face: rgb(29 29 26 / 0.3);
+    --side-l: rgb(18 18 16 / 0.35);
+    --side-b: rgb(24 24 22 / 0.35);
+    --art-o: 0.3;
+}
+
+/* A label sits at the right-hand corner of its slab. */
+.stack-label {
+    position: absolute;
+    top: var(--cy);
+    left: calc(var(--w) + 2px);
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    padding-inline: 2px 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-dim);
+    cursor: pointer;
+    transform: translateY(
+        calc(
+            -50% - (var(--n) - 1.5) * var(--gap) * var(--sin) + var(--s) *
+                0.7071 * var(--dys)
+        )
+    );
+    animation: stack-label-close 900ms var(--ease-out-expo)
+        calc(var(--arrive) + 150ms) backwards;
+    transition: color 200ms ease-out;
+}
+
+@keyframes stack-label-close {
+    from {
+        transform: translateY(
+            calc(-50% - (var(--n) - 1.5) * var(--gap-max) * var(--sin))
+        );
+    }
+}
+
+.stack-label:hover {
+    color: var(--color-fg);
+}
+
+.stack-label[aria-expanded='true'] {
+    --on: 1;
+    color: var(--color-accent);
+}
+
+/* Rises with its slab. Kept apart from the label's own transform, which the
+   script changes every frame while the page scrolls. */
+.stack-label-in {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateY(calc(var(--on, 0) * var(--lift) * var(--sin) * -1));
+    transition: transform 420ms var(--ease-out-expo);
+}
+
+.stack-label-in::before {
+    content: '';
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+}
+
+.stack-text {
+    margin-top: 8px;
+}
+
+/*
+  Tablets show the hero in one column, which leaves the right half empty
+  beside the drawing: the text moves up into it.
+*/
+@media (40rem <= width < 64rem) {
+    .stack {
+        display: grid;
+        grid-template-columns: calc(var(--w) + var(--label-w)) minmax(0, 21rem);
+        column-gap: 28px;
+        align-items: center;
+        width: auto;
+    }
+
+    .stack-text {
+        margin-top: 0;
+    }
+}
+
+/* The four lines share one cell, so the tallest reserves the room for all. */
+.stack-legend {
+    display: grid;
+}
+
+.stack-legend > li {
+    grid-area: 1 / 1;
+}
+
+.stack-line {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.stack-label[aria-expanded='true'] + .stack-line {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 320ms ease-out;
+}
+
+/* Shown only where there is no pointer to hover with. */
+.stack-hint {
+    display: none;
+}
+
+@media (hover: none) {
+    .stack-hint {
+        display: block;
+    }
+}
+
+/* Without JavaScript nothing can be chosen: open the stack and list every line. */
+@media (scripting: none) {
+    .stack {
+        --explode: 1;
+    }
+
+    .stack-hint {
+        display: none;
+    }
+
+    .stack-legend {
+        gap: 10px;
+    }
+
+    .stack-legend > li {
+        grid-area: auto;
+    }
+
+    .stack-line {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*),
     ::view-transition-old(*),
@@ -360,6 +859,38 @@ html {
 
     .route-sweep {
         opacity: 0;
+    }
+
+    /* The layer stack holds still, already pulled apart. */
+    .stack {
+        --explode: 1;
+    }
+
+    .stack,
+    .stack-layer,
+    .stack-label {
+        animation: none;
+    }
+
+    .stack-slab,
+    .stack-label-in,
+    .stack-top,
+    .stack-side-l,
+    .stack-side-b,
+    .stack-art,
+    .stack-label,
+    .stack-label[aria-expanded='true'] + .stack-line {
+        transition: none;
+    }
+
+    [data-dot],
+    .trace-notes > li,
+    .trace-notes > li[data-current],
+    .diagram-edge,
+    .diagram-edge-async,
+    .diagram-node > div,
+    .diagram-node > path {
+        transition: none;
     }
 
     [data-diagram]

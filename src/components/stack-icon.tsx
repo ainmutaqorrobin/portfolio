@@ -4,6 +4,7 @@ import {
     siAngular,
     siAnsible,
     siAxios,
+    siClaude,
     siCloudinary,
     siConvex,
     siDocker,
@@ -44,8 +45,9 @@ import { cn } from '@/lib/utils'
 
 // Keyed by the exact labels in profile.json's skills. Anything not listed
 // gets a neutral dot: either a concept with no logo (REST, RAG, Microservices)
-// or a brand that asked Simple Icons to drop its mark (AWS, OpenAI,
-// Microsoft), whose logos shouldn't be hand-copied in instead.
+// or a brand that asked Simple Icons to drop its mark (AWS, OpenAI, and
+// Microsoft with its tools such as Playwright and VS Code), whose logos
+// shouldn't be hand-copied in instead.
 const icons: Record<string, SimpleIcon> = {
     JavaScript: siJavascript,
     TypeScript: siTypescript,
@@ -85,6 +87,7 @@ const icons: Record<string, SimpleIcon> = {
     'NATS Streaming': siNatsdotio,
     Cloudinary: siCloudinary,
     'Vercel AI SDK': siVercel,
+    'Claude Code plugins': siClaude,
     Jest: siJest,
     Git: siGit,
     GitHub: siGithub,

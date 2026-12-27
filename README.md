@@ -1,21 +1,28 @@
 # Ain Mutaqorrobin — Portfolio
 
-A multi-page portfolio with a monospace, terminal-inspired look and plain-language copy (no `cat`/`cd`/`ls`-style labels — the design keeps the aesthetic, not the jargon):
+A multi-page portfolio that sells project work to business owners first and keeps the engineering detail one click away. It has a monospace, terminal-inspired look and plain-language copy (no `cat`/`cd`/`ls`-style labels: the design keeps the aesthetic, not the jargon):
 
-- pages: `/` (home), `/work`, `/work/[slug]` (one detail page per project), `/experience`, `/about`, `/contact`
+- pages: `/` (home), `/services`, `/work`, `/work/[slug]` (one detail page per project), `/experience`, `/about`, `/contact`
+- the home page leads with the offer, beside a drawing of an app as four layers (screens, logic, data, launch) built with CSS 3D transforms and plain HTML, with no 3D library. It pulls apart on scroll, each layer explains itself on hover, focus or tap, and it holds still for visitors who ask for reduced motion
+- a Services page with four services, each with proof, what every project includes, and how a project runs
+- a Contact page where three quick questions compose a ready-to-send WhatsApp message or email. Nothing is stored
 - animated route changes using React's `<ViewTransition>`: pages slide in the direction of travel, the header's breadcrumb types itself out, and a project screenshot morphs from the work list into its detail page
 - each project's architecture is drawn as a real SVG diagram (`src/components/work/architecture-diagram.tsx`), not a generic stack list
-- a downloadable résumé (`public/resume/`), linked from the home hero, the experience page, the contact page, and the footer
-- all content in `src/data/profile.json` and `src/data/projects.json`
+- a downloadable résumé (`public/resume/`), linked from the experience page, the contact page, and the footer
+- all content in `src/data/profile.json`, `src/data/projects.json` and `src/data/services.json`
+- share images drawn from that content with `npm run og`
 - Docker packaging for production deployment
 - GitHub Actions CI/CD that tests, builds, pushes an image to Docker Hub, then deploys to your VPS over SSH
 
 ## Files You Will Edit Most
 
-- `src/data/profile.json`: name, pitch, about text, principles, work history, education, certifications (each with a verification `url`), skills, contact info, and the `resume` file paths
-- `src/data/projects.json`: projects. Give a project a `caseStudy` object (problem, `diagram`, decisions, deploy steps) to flesh out its `/work/<slug>` page
+- `src/data/profile.json`: name, the home page headline and pitch, the four layers of the hero drawing, about text, principles, work history, education, certifications (each with a verification `url`), skills, contact info, and the `resume` and `portrait` file paths
+- `src/data/projects.json`: projects. Give a project a `caseStudy` object (problem, `diagram`, decisions, deploy steps) to flesh out its `/work/<slug>` page, and a `plain` block to list it first in plain language with a "Try it" button
+- `src/data/services.json`: the services, what every project includes, and the steps of how a project runs
 - `public/work/`: real screenshots referenced by a project's `image`
 - `public/resume/`: the downloadable résumé PDF
+- `public/portrait.jpg` and `public/portrait-square.jpg`: the photo on About and Contact. Replace them under the same names
+- `public/og-image.png` and `public/og-services.png`: the share images. Do not edit them by hand: run `npm run build` and then `npm run og` after the name, role, headline, tagline or a service title changes
 - `src/app/globals.css`: colour tokens, page transitions, and entrance animations
 
 ## Page Transitions
@@ -81,6 +88,7 @@ Update your portfolio content inside:
 
 - `src/data/profile.json`
 - `src/data/projects.json`
+- `src/data/services.json`
 
 Recommended project status values:
 
@@ -113,6 +121,29 @@ The workflow in `.github/workflows/ci-cd.yml` does this on every push to `main`:
 5. SSH into your VPS
 6. pull the latest image
 7. restart the container with Docker Compose
+
+## Pull Request Checks
+
+`.github/workflows/pr-checks.yml` runs on every pull request to `main`. It never deploys.
+
+1. run tests
+2. build the Next.js app
+3. run Lighthouse three times on the home page with phone settings
+
+The limits live in `lighthouserc.cjs`. A pull request fails when the home page has:
+
+- a Largest Contentful Paint over 2.5 seconds
+- a layout shift (CLS) over 0.1
+- more than 30 kB of JavaScript above what `main` shipped when the limit was set
+
+Run the same check on your machine:
+
+```bash
+npm run build
+npm run lighthouse
+```
+
+Reports are written to `.lighthouseci/`, which is ignored by git. In CI they are attached to the workflow run as the `lighthouse-reports` artifact.
 
 ## Prerequisites For VPS Deployment
 
@@ -158,6 +189,41 @@ Notes:
 - `VPS_SSH_PRIVATE_KEY` should contain the private key that matches the public key already added to `~/.ssh/authorized_keys` on the VPS.
 - `VPS_APP_DIR` should be the directory containing `compose.yml` on the server.
 
+## Analytics (Umami)
+
+The site can report visits and five actions to a self-hosted [Umami](https://umami.is). Umami sets no cookies, so there is no consent banner. Until it is configured the site ships without analytics.
+
+One-time setup on the VPS:
+
+1. Copy `infra/umami/` to the server, for example to `/opt/umami`.
+2. Create `.env` from `.env.example` and fill in both secrets. The file says how to generate them.
+3. Start it:
+
+```bash
+docker compose up -d
+```
+
+4. Umami now listens on `127.0.0.1:3001`. Point a subdomain at that port with whatever fronts the VPS, for example an nginx server block that proxies to `http://127.0.0.1:3001`, or a Cloudflare Tunnel hostname.
+5. Open the subdomain and sign in with `admin` and `umami`. Change the password straight away.
+6. Under Settings, Websites, add this site with its domain and copy the website ID.
+7. Put the tracker URL (`https://<subdomain>/script.js`) and the website ID into `src/lib/analytics.ts`, then commit and merge.
+
+What is counted, besides page views:
+
+| Action           | When                                                             |
+| ---------------- | ---------------------------------------------------------------- |
+| Start a project  | a click on any "Start a project" button                          |
+| WhatsApp message | a click that opens WhatsApp, with the written message or without |
+| Email click      | a click on an email link                                         |
+| Resume download  | a click on a résumé link                                         |
+| Demo link click  | a click through to a project's live site                         |
+
+Each action also records where on the site it happened. A click that opens WhatsApp or an email app is counted. Whether the visitor then sends the message cannot be seen.
+
+To count a new element, spread `track()` from `src/lib/analytics.ts` onto it. Only the hostnames in `analytics.domains` report, so local and CI builds stay out of the numbers.
+
+If the VPS is short on memory, Umami Cloud works the same way. Use its tracker URL and website ID in the same file.
+
 ## Recommended Next Steps
 
 1. Update your portfolio content.
@@ -170,5 +236,4 @@ Notes:
 
 ## Optional Improvements
 
-- Add analytics
 - Add a contact form backed by an API route or external service

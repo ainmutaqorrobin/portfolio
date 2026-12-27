@@ -1,10 +1,16 @@
 export const navItems = [
     { href: '/', label: 'Home' },
+    { href: '/services', label: 'Services' },
     { href: '/work', label: 'Work' },
-    { href: '/experience', label: 'Experience' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
 ] as const
+
+/**
+ * Pages that exist but are not in the nav. Experience is for recruiters: it
+ * is linked from About, the home page, the footer and the phone menu.
+ */
+export const otherPages = ['/experience'] as const
 
 export type NavDirection = 'nav-forward' | 'nav-back'
 

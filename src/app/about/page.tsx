@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
+import { NavLink } from '@/components/site/nav-link'
 import { PageTransition } from '@/components/site/page-transition'
 import {
+    cellGrid,
     Eyebrow,
     PageTitle,
     reveal,
@@ -11,16 +13,18 @@ import {
 } from '@/components/ui'
 import { StackIcon } from '@/components/stack-icon'
 import { siteProfile } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: 'About',
     description:
-        'How Ain Mutaqorrobin works, the current learning focus, and the full technology stack.',
-    alternates: { canonical: '/about' },
-}
+        'About Ain Mutaqorrobin, a software engineer in Kuala Lumpur: background, way of working, and the tools behind the web and mobile apps.',
+    path: '/about',
+})
 
 export default function AboutPage() {
-    const { about, principles, skills, learning, location } = siteProfile
+    const { name, about, principles, skills, learning, location, portrait } =
+        siteProfile
 
     return (
         <PageTransition>
@@ -40,22 +44,31 @@ export default function AboutPage() {
                             <p key={paragraph}>{paragraph}</p>
                         ))}
                     </div>
+                    <NavLink
+                        href="/experience"
+                        className="reveal flex min-h-11 items-center self-start font-mono text-[13px] text-accent"
+                        style={reveal(3)}
+                    >
+                        Work history, education and résumé →
+                    </NavLink>
                 </div>
                 <figure
                     className="reveal flex flex-[2_1_300px] flex-col gap-2.5"
                     style={reveal(3)}
                 >
-                    <div className="relative h-[460px] overflow-hidden border border-line bg-ink-2">
+                    {/* The portrait is 4:5 and is shown whole, so nothing is cropped. */}
+                    <div className="relative aspect-4/5 overflow-hidden border border-line bg-ink-2">
                         <Image
-                            src="/Myself-v2.png"
-                            alt="Ain Mutaqorrobin in a baju Melayu, raising one hand toward the camera"
+                            src={portrait.tall}
+                            alt={`Portrait of ${name}`}
                             fill
+                            priority
                             sizes="(min-width: 1024px) 420px, 100vw"
                             className="object-cover object-top contrast-110 grayscale"
                         />
                     </div>
                     <figcaption className="font-mono text-xs text-faint">
-                        ain.png · {location}
+                        {name} · {location}
                     </figcaption>
                 </figure>
             </section>
@@ -65,11 +78,11 @@ export default function AboutPage() {
                 style={reveal(4)}
             >
                 <SectionLabel>How I work</SectionLabel>
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-px border border-line bg-line">
+                <div className={cellGrid}>
                     {principles.map((principle, i) => (
                         <div
                             key={principle.title}
-                            className="flex flex-col gap-3 bg-ink p-7"
+                            className="flex flex-[1_1_260px] flex-col gap-3 bg-ink p-7"
                         >
                             <span className="font-mono text-xs text-accent">
                                 {String(i + 1).padStart(2, '0')}
@@ -95,11 +108,11 @@ export default function AboutPage() {
                   across lines, so "Tailwind CSS" or "Monorepo (Nx, Turbo)"
                   always reads as a single item.
                 */}
-                <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-px border border-line bg-line">
+                <ul className={cellGrid}>
                     {Object.entries(skills).map(([group, items]) => (
                         <li
                             key={group}
-                            className="flex flex-col gap-4 bg-ink p-5"
+                            className="flex flex-[1_1_300px] flex-col gap-4 bg-ink p-5"
                         >
                             <h3 className="flex items-baseline justify-between gap-3 text-[13px] font-semibold text-fg">
                                 {group}

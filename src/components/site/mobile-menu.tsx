@@ -3,9 +3,9 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 
 import { ContactIcon, type ContactKind } from '@/components/contact-icon'
-import { ResumeLink } from '@/components/resume-link'
 import { NavLink } from '@/components/site/nav-link'
 import { buttonPrimary } from '@/components/ui'
+import { track, trackEvent } from '@/lib/analytics'
 import { siteProfile } from '@/lib/content'
 import { isActive, navItems } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
@@ -60,11 +60,22 @@ const contactLinks = (): {
     kind: ContactKind
     label: string
     href: string
+    tracking?: Record<string, string>
 }[] => {
     const { contact } = siteProfile
     return [
-        { kind: 'email', label: 'Email', href: `mailto:${contact.email}` },
-        { kind: 'whatsapp', label: 'WhatsApp', href: contact.whatsapp },
+        {
+            kind: 'email',
+            label: 'Email',
+            href: `mailto:${contact.email}`,
+            tracking: track(trackEvent.email, { place: 'menu' }),
+        },
+        {
+            kind: 'whatsapp',
+            label: 'WhatsApp',
+            href: contact.whatsapp,
+            tracking: track(trackEvent.whatsapp, { place: 'menu' }),
+        },
         { kind: 'github', label: 'GitHub', href: contact.github },
         { kind: 'linkedin', label: 'LinkedIn', href: contact.linkedin },
     ]
@@ -91,8 +102,10 @@ export function MobileMenu({
         if (!open) return
 
         const root = document.documentElement
+        // Everything but the header and the menu is switched off. That
+        // includes the skip link, whose target is behind the menu.
         const behind = Array.from(
-            document.querySelectorAll<HTMLElement>('main, footer')
+            document.querySelectorAll<HTMLElement>('.skip-link, main, footer')
         )
         root.style.overflow = 'hidden'
         behind.forEach((element) => (element.inert = true))
@@ -181,9 +194,14 @@ export function MobileMenu({
                     className="menu-item flex flex-col gap-5"
                     style={{ '--i': navItems.length } as CSSProperties}
                 >
-                    <ResumeLink className={cn(buttonPrimary, 'justify-center')}>
-                        Download resume
-                    </ResumeLink>
+                    <NavLink
+                        href="/contact"
+                        onClick={onClose}
+                        className={cn(buttonPrimary, 'justify-center')}
+                        {...track(trackEvent.startProject, { place: 'menu' })}
+                    >
+                        Start a project
+                    </NavLink>
                     <ul className="grid grid-cols-4 gap-2">
                         {contactLinks().map((link) => (
                             <li key={link.kind}>
@@ -196,6 +214,7 @@ export function MobileMenu({
                                     }
                                     rel="noreferrer"
                                     className="flex min-h-12 flex-col items-center justify-center gap-1.5 border border-line-strong py-2.5 text-fg transition-colors hover:border-accent hover:text-accent"
+                                    {...link.tracking}
                                 >
                                     <ContactIcon
                                         kind={link.kind}
@@ -208,14 +227,24 @@ export function MobileMenu({
                             </li>
                         ))}
                     </ul>
+                    {/* Not in the page list above: it is for recruiters. */}
+                    <NavLink
+                        href="/experience"
+                        onClick={onClose}
+                        className="flex min-h-11 items-center self-start font-mono text-[13px] text-dim transition-colors hover:text-accent"
+                    >
+                        Experience and résumé →
+                    </NavLink>
                 </div>
 
                 <p
                     className="menu-item mt-auto font-mono text-xs text-faint"
                     style={{ '--i': navItems.length + 1 } as CSSProperties}
                 >
-                    <span className="text-ok">●</span> Open to work ·{' '}
-                    {siteProfile.location}
+                    <span aria-hidden className="text-ok">
+                        ●
+                    </span>{' '}
+                    {siteProfile.status} · {siteProfile.city}
                 </p>
             </div>
         </div>

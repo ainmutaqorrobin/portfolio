@@ -1,10 +1,12 @@
 {
     "name": "Ain Mutaqorrobin",
     "role": "Software Engineer",
+    "city": "Kuala Lumpur",
     "location": "Bangsar, Kuala Lumpur",
     "timezone": "UTC+8",
-    "tagline": "I build web and mobile apps end to end: the screens people use, the APIs behind them, and the pipelines that ship them.",
-    "heroSummary": "Software engineer with around three years of experience building web and mobile products, currently leading a cross-platform mobile team shipping React Native (Expo) apps to Google Play and the App Store. Hands-on production experience with React Native, Next.js, TypeScript, NestJS, and PostgreSQL, along with AWS infrastructure (EC2, RDS, S3, ALB, IAM) managed with Terraform and release automation through EAS CI/CD.",
+    "headline": "One engineer for your whole app.",
+    "tagline": "I build web and mobile apps for businesses and take them all the way: the screens, the system behind them, and the launch.",
+    "status": "Available for projects",
     "availability": "Open to freelance projects, software roles, and technical collaborations.",
     "contact": {
         "email": "ainmutaqorrobin@gmail.com",
@@ -33,11 +35,42 @@
         }
     ],
     "learning": ["Kubernetes", "Microservices", "DevOps"],
+    "layers": [
+        {
+            "name": "Screens",
+            "line": "What your customers use, on iPhone, Android and the web.",
+            "tag": "React Native, Next.js"
+        },
+        {
+            "name": "Logic",
+            "line": "The rules of your business: accounts, permissions, bookings.",
+            "tag": "NestJS"
+        },
+        {
+            "name": "Data",
+            "line": "Your records, stored safely and backed up.",
+            "tag": "PostgreSQL"
+        },
+        {
+            "name": "Launch",
+            "line": "Servers, releases and monitoring, so it stays up.",
+            "tag": "AWS, Docker, CI/CD"
+        }
+    ],
+    "dayJob": {
+        "note": "Full time, I build and run live products as part of a team. The products are not mine to name, so here is what I did on them.",
+        "lines": [
+            "Lead the mobile team on an iPhone and Android marketplace app with more than 100 screens, and built the release process behind it: 28 versions sent to testers in six months.",
+            "Built the government ID check (Singpass) and led the rebuild of the identity check inside the app.",
+            "Run the servers on AWS, and moved the live system between two accounts using scripts I wrote.",
+            "Built the staff admin site and the referral rewards system, including its payout statements.",
+            "On a second product, built the scheduling board that stops two companies booking the same person, and an ID-card reader that works in the browser."
+        ]
+    },
     "workExperience": [
         {
             "company": "Studio20",
             "role": "Full-Stack Developer",
-            "location": "Kuala Lumpur",
             "period": "Dec 2025 - Present",
             "summary": "Leading mobile, owning backend services and the AWS footprint they run on.",
             "tags": [
@@ -50,17 +83,16 @@
                 "terraform"
             ],
             "highlights": [
-                "Lead the mobile development team building cross-platform Android and iOS applications with React Native and Expo.",
-                "Built a CI/CD pipeline on EAS (Expo Application Services) that automates builds and submission to the Google Play Store and Apple App Store.",
-                "Integrated third-party identity services, including Singpass (MyInfo API) for government-verified user data and Tencent Cloud eKYC for identity verification.",
-                "Manage production infrastructure on AWS (EC2, RDS, S3, ALB, IAM), provisioned and maintained with Terraform.",
-                "Develop backend services with NestJS and PostgreSQL, including scheduled cron jobs, and maintain containerized environments for repeatable deployments."
+                "Lead the mobile team on an iOS and Android marketplace app (React Native, Expo, 100+ screens). Built its EAS release pipeline: one git tag builds, signs and submits both apps to TestFlight and Google Play testing, with 28 versions released in six months.",
+                "Built Singpass MyInfo v5 identity verification (FAPI 2.0 with PKCE, PAR and DPoP) and led the rebuild of in-app eKYC (Tencent Cloud) from a hosted web flow to native capture.",
+                "Run AWS infrastructure (Terraform) and delivery: wrote 17 of the 22 CI/CD workflows, built health-checked deploys, and scripted the live environment's move between two AWS accounts.",
+                "Built the staff admin console (Next.js, 20+ screens, role-based permissions enforced on the API and tested end to end), a referral rewards engine with quarterly payout statements, and a transactional outbox so contract events are never lost or applied twice (NestJS, PostgreSQL).",
+                "On a second, multi-tenant product, built a scheduling board with cross-company double-booking checks on PostgreSQL row-level security, and an in-browser ID-card reader (WebAssembly OCR)."
             ]
         },
         {
             "company": "Siaga Labs Sdn Bhd",
             "role": "Junior Software Developer",
-            "location": "Subang Jaya, Selangor",
             "period": "Nov 2024 - Dec 2025",
             "summary": "Built web applications using Next.js and TypeScript in a product-focused team.",
             "tags": ["next.js", "typescript", "axios", "swagger", "postman"],
@@ -73,7 +105,6 @@
         {
             "company": "Mesiniaga Berhad",
             "role": "Software Engineer (Protege)",
-            "location": "Subang Jaya, Selangor",
             "period": "Feb 2024 - Oct 2024",
             "summary": "Enterprise web applications using Angular and TypeScript.",
             "tags": ["angular", "typescript", "rest", "gitlab"],
@@ -87,7 +118,6 @@
         {
             "company": "Netizen Experience",
             "role": "Software Engineer Intern",
-            "location": "Kuala Lumpur",
             "period": "Mar 2023 - Aug 2023",
             "summary": "Internship covering web development and technical documentation.",
             "tags": ["react", "typescript", "next.js", "aws lambda"],
@@ -187,7 +217,8 @@
         ],
         "APIs & tools": [
             "REST",
-            "Singpass",
+            "OAuth 2.0 (FAPI 2.0)",
+            "Singpass (MyInfo API)",
             "Tencent Cloud eKYC",
             "Postman",
             "Axios",
@@ -196,11 +227,29 @@
             "BullMQ",
             "Cloudinary"
         ],
-        "AI": ["OpenAI API", "Vercel AI SDK", "Mastra AI", "RAG"],
-        "Testing & version control": ["Jest", "Git", "GitHub", "GitLab"]
+        "AI": [
+            "OpenAI API",
+            "Vercel AI SDK",
+            "Mastra AI",
+            "RAG",
+            "Claude Code plugins",
+            "Agent skills"
+        ],
+        "Testing & version control": [
+            "Jest",
+            "Playwright",
+            "Git",
+            "GitHub",
+            "GitLab",
+            "VS Code"
+        ]
     },
     "resume": {
         "pdf": "/resume/Ain-Mutaqorrobin-Resume.pdf",
         "pages": 2
+    },
+    "portrait": {
+        "tall": "/portrait.jpg",
+        "square": "/portrait-square.jpg"
     }
 }
