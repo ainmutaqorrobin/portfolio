@@ -17,7 +17,7 @@ import { pageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = pageMetadata({
     title: 'About',
     description:
-        'Who Ain Mutaqorrobin is, how he works, and the tools he builds web and mobile apps with.',
+        'About Ain Mutaqorrobin, a software engineer in Kuala Lumpur: background, way of working, and the tools behind the web and mobile apps.',
     path: '/about',
 })
 
