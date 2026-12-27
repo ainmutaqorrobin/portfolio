@@ -1554,7 +1554,7 @@
                 ],
                 "steps": [
                     "terraform apply builds the VPC, both subnets, the internet and NAT gateways, three Ubuntu servers and the ECR repository, with state kept in S3.",
-                    "Terraform renders inventory.ini from a template with each server's IP, the SSH key and the ECR repository URI.",
+                    "Terraform renders inventory.ini from a template with each server's instance ID, the SSH key and the ECR repository URI.",
                     "The playbook applies common to every host (AWS CLI, timezone, SSM agent), then docker and webapp to the web server, and docker and monitoring to the monitoring server.",
                     "The web server pulls the latest image from ECR and runs it on port 80.",
                     "Prometheus and Grafana start as containers on the private monitoring server."
@@ -1569,7 +1569,7 @@
                 {
                     "tag": "infra writes config",
                     "title": "The inventory is generated",
-                    "body": "Terraform renders the Ansible inventory from the resources it just created, so the playbook can never point at a stale IP."
+                    "body": "Terraform renders the Ansible inventory from the resources it just created, so the playbook can never point at a server that is gone."
                 },
                 {
                     "tag": "no bastion",
