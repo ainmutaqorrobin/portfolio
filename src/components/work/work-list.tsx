@@ -148,14 +148,16 @@ function WorkRow({ project, order }: { project: Project; order: number }) {
                     {statusLabel[project.status]}
                 </span>
                 <div className="flex gap-3.5">
-                    <a
-                        href={project.githubRepo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex min-h-11 items-center underline hover:text-accent"
-                    >
-                        Code
-                    </a>
+                    {project.githubRepo ? (
+                        <a
+                            href={project.githubRepo}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex min-h-11 items-center underline hover:text-accent"
+                        >
+                            Code
+                        </a>
+                    ) : null}
                     {project.hostedLink ? (
                         <a
                             href={project.hostedLink}

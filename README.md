@@ -17,7 +17,7 @@ A multi-page portfolio that sells project work to business owners first and keep
 ## Files You Will Edit Most
 
 - `src/data/profile.json`: name, the home page headline and pitch, the four layers of the hero drawing, about text, principles, work history, education, certifications (each with a verification `url`), skills, contact info, and the `resume` and `portrait` file paths
-- `src/data/projects.json`: projects. Give a project a `caseStudy` object (problem, `diagram`, decisions, deploy steps) to flesh out its `/work/<slug>` page, and a `plain` block to list it first in plain language with a "Try it" button
+- `src/data/projects.json`: projects. Give a project a `caseStudy` object (problem, `diagram`, decisions, deploy steps) to flesh out its `/work/<slug>` page, and a `plain` block to list it first in plain language with a "Try it" button. Leave `githubRepo` empty for a private repository, so no dead source link is shown
 - `src/data/services.json`: the services, what every project includes, and the steps of how a project runs
 - `public/work/`: real screenshots referenced by a project's `image`
 - `public/resume/`: the downloadable résumé PDF
