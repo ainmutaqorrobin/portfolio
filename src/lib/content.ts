@@ -2,7 +2,7 @@ import profile from '@/data/profile.json'
 import projects from '@/data/projects.json'
 import services from '@/data/services.json'
 
-export const siteUrl = 'https://mutaqorrobin.online'
+export const siteUrl = 'https://ainrobin.my'
 export const siteTitle =
     'Ain Mutaqorrobin | Software Engineer for web and mobile apps'
 export const siteDescription =
