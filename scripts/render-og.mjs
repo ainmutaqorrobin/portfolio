@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const WIDTH = 1200
 const HEIGHT = 630
-const SITE_HOST = 'robin.my'
+const SITE_HOST = 'ainrobin.my'
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const chrome =
