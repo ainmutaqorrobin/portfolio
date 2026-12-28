@@ -53,7 +53,7 @@ Every page builds its metadata with `pageMetadata()` from `src/lib/metadata.ts`.
 
 ### Page transitions
 
-Route changes animate with React's `<ViewTransition>`, enabled by `experimental.viewTransition` in `next.config.ts`. The types come from `react/canary` via `src/types/react-canary.d.ts`. The chain:
+Route changes animate with React's `<ViewTransition>`, which the App Router supports without configuration since Next.js 16.3. The types come from `react/canary` via `src/types/react-canary.d.ts`. The chain:
 
 1. Internal links must use `NavLink` (`src/components/site/nav-link.tsx`), not `next/link` directly. It tags each navigation as `nav-forward` or `nav-back` using `navDirection()` in `src/lib/navigation.ts`, based on nav order and URL depth.
 2. Every page wraps its content in `PageTransition`, which maps those types to `page-forward` / `page-back` / `page-fade` view-transition classes.
