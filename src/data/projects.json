@@ -532,21 +532,21 @@
         "image": "/work/ai-notes.png",
         "plain": {
             "summary": "A notes app that answers questions from your own notes and shows which notes it used.",
-            "what": "You write notes as usual. Then you ask a question in plain words and get an answer taken from your own notes, with links to the notes it came from. If nothing matches, it says so instead of guessing.",
+            "what": "You write notes as usual, and they save by themselves. Then you ask a question in plain words and get an answer taken from your own notes, with links to the notes it came from. If nothing matches, it says so instead of guessing.",
             "who": "Anyone with more notes than they can reread. The same idea works for a company's manuals, policies or support articles.",
-            "did": "All of it: the app, the sign-in, the search that finds the right notes, and the AI answers.",
+            "did": "All of it: the design, the app, the sign-in and password reset, the search that finds the right notes, the AI answers, and the releases.",
             "tryNote": "You need a free account to write notes."
         },
-        "tagline": "Create notes, then ask questions about them through retrieval-augmented generation with OpenAI, with real-time sync on Convex.",
+        "tagline": "Notes save as you type, then answer your questions through retrieval-augmented generation with OpenAI, on a real-time Convex backend.",
         "summary": [
-            "AI Notes is an intelligent note-taking application powered by AI, with real-time sync backed by Convex.",
-            "It lets users create and manage notes, then ask questions about them using retrieval-augmented generation with OpenAI."
+            "AI Notes is a note-taking app that saves as you type and answers questions from your own notes, with real-time sync backed by Convex.",
+            "Notes are saved first and indexed for the AI in the background, so a slow or failing model never costs anyone their text. Limits on questions, sign-ups and emails keep the running cost under control."
         ],
         "caseStudy": {
             "headline": "Ask your notes, not the internet.",
             "problem": [
                 "Notes pile up faster than anyone rereads them, and keyword search only finds what you remember wording exactly.",
-                "AI Notes embeds every note the moment it's saved, so you can ask a question in plain language and get an answer from your own notes. Each answer links back to the notes it came from, and when nothing matches it simply says it can't find that."
+                "AI Notes saves a note as you type and indexes it a few seconds later, so you can ask a question in plain language and get an answer from your own notes. Each answer links back to the notes it came from, and when nothing matches it simply says it can't find that."
             ],
             "stackGroups": [
                 {
@@ -555,15 +555,15 @@
                 },
                 {
                     "label": "backend",
-                    "items": "Convex · Convex Auth (password)"
+                    "items": "Convex · Convex Auth (password, emailed reset codes) · Rate Limiter"
                 },
                 {
                     "label": "ai",
-                    "items": "Vercel AI SDK v5 · gpt-4.1-mini · text-embedding-3-small"
+                    "items": "Vercel AI SDK v7 · gpt-6-luna · text-embedding-3-small"
                 },
                 {
-                    "label": "hosting",
-                    "items": "Vercel · Convex"
+                    "label": "ops",
+                    "items": "Vercel · Convex · send-jer (email) · Vitest"
                 }
             ],
             "flow": {
@@ -577,11 +577,11 @@
                 ],
                 "failState": "no match, so it says \"can't find that in your notes\"",
                 "steps": [
-                    "The chat posts to a Convex HTTP route with the user's auth token, and gets a 401 without one. Only the last 10 messages go to the model.",
-                    "gpt-4.1-mini decides whether it needs the notes and calls the findRelatedNotes tool with a search query.",
+                    "The chat posts to a Convex HTTP route with the user's auth token, and gets a 401 without one. Over the question limit it gets a 429, before anything is paid for.",
+                    "Only the last 10 messages go to the model. It decides whether it needs the notes and calls the findRelatedNotes tool with a search query.",
                     "The query is embedded with text-embedding-3-small and run against the noteEmbeddings vector index, filtered to that user.",
                     "Matches scoring 0.3 or lower are dropped. The rest are turned back into whole notes, with duplicates removed.",
-                    "The model answers from those notes in markdown, linking each source as /notes?noteId=…, and the reply streams into the chat."
+                    "The model answers from those notes in markdown, linking each source as /notes?noteId=…, and the reply streams into the chat. An empty reply is reported as an error."
                 ]
             },
             "decisions": [
@@ -601,9 +601,19 @@
                     "body": "The vector index filters on userId inside the search itself, rather than trusting a filter applied after results come back."
                 },
                 {
-                    "tag": "one write",
-                    "title": "A note never exists without its vectors",
-                    "body": "The note and its embeddings are inserted in a single Convex mutation, and deleting a note removes its embeddings with it."
+                    "tag": "save first",
+                    "title": "The note never waits on AI",
+                    "body": "The text is saved at once and indexed after a 10 second pause in typing. Indexing is tried three times, and if it still fails the note is safe and only the search is behind."
+                },
+                {
+                    "tag": "revisions",
+                    "title": "Two tabs can't overwrite each other",
+                    "body": "Every save names the revision it started from. If the note has moved on, the save is refused and the person chooses which text to keep. Late indexing results are dropped the same way."
+                },
+                {
+                    "tag": "limits",
+                    "title": "One script can't run up the bill",
+                    "body": "Questions are limited per account and in total, and sign-ups and reset emails have their own limits. Saving a note is never refused. Only its indexing waits."
                 }
             ],
             "deploy": [
@@ -614,57 +624,90 @@
                 {
                     "comment": "frontend",
                     "command": "npm run dev"
+                },
+                {
+                    "comment": "production: run by Vercel on every merge to main, releases both together",
+                    "command": "npx convex deploy --cmd 'npm run build'"
                 }
             ],
             "lessons": [],
             "diagram": {
-                "title": "Architecture: Next.js on Convex",
-                "cols": 4,
-                "rows": 3,
+                "title": "Architecture: Next.js on Vercel, everything else on Convex",
+                "cols": 5,
+                "rows": 4,
                 "zones": [
                     {
                         "label": "convex",
                         "col": 0,
                         "row": 1,
-                        "colSpan": 4,
-                        "rowSpan": 2
+                        "colSpan": 5,
+                        "rowSpan": 3
                     }
                 ],
                 "nodes": [
                     {
+                        "id": "mail",
+                        "name": "send-jer",
+                        "detail": "emails the reset code",
+                        "col": 0,
+                        "row": 0,
+                        "kind": "external"
+                    },
+                    {
                         "id": "app",
                         "name": "Next.js app",
-                        "detail": "useQuery for live notes · useChat streams answers",
+                        "detail": "on Vercel · live notes, autosave, streamed answers",
                         "col": 1.5,
                         "row": 0
                     },
                     {
                         "id": "gpt",
-                        "name": "gpt-4.1-mini",
+                        "name": "gpt-6-luna",
                         "detail": "OpenAI · answers in markdown with note links",
-                        "col": 3,
+                        "col": 4,
                         "row": 0,
                         "kind": "external"
                     },
                     {
-                        "id": "create",
-                        "name": "createNote",
-                        "detail": "action · embeds each paragraph with text-embedding-3-small",
+                        "id": "auth",
+                        "name": "Convex Auth",
+                        "detail": "password sign-in · 8-digit reset codes",
                         "col": 0,
+                        "row": 1
+                    },
+                    {
+                        "id": "save",
+                        "name": "updateNote",
+                        "detail": "mutation · refuses a stale revision",
+                        "col": 1.5,
                         "row": 1
                     },
                     {
                         "id": "chat",
                         "name": "POST /api/chat",
-                        "detail": "HTTP action · streamText with a retrieval tool",
-                        "col": 2.5,
+                        "detail": "rate limits · streamText with a retrieval tool",
+                        "col": 3.5,
                         "row": 1,
                         "highlight": true
                     },
                     {
+                        "id": "index",
+                        "name": "indexNote",
+                        "detail": "background action · embeds each paragraph",
+                        "col": 1.5,
+                        "row": 2
+                    },
+                    {
+                        "id": "related",
+                        "name": "findRelatedNotes",
+                        "detail": "embeds the query · top 16 · score > 0.3",
+                        "col": 3.5,
+                        "row": 2
+                    },
+                    {
                         "id": "notes",
                         "name": "notes",
-                        "detail": "title · body · userId",
+                        "detail": "title · body · revision",
                         "col": 0,
                         "row": 2,
                         "kind": "store"
@@ -673,23 +716,26 @@
                         "id": "vectors",
                         "name": "noteEmbeddings",
                         "detail": "1536-d vector index, filtered by userId",
-                        "col": 1,
-                        "row": 2,
-                        "kind": "store"
-                    },
-                    {
-                        "id": "related",
-                        "name": "findRelatedNotes",
-                        "detail": "embeds the query · top 16 · score > 0.3",
                         "col": 2.5,
-                        "row": 2
+                        "row": 3,
+                        "kind": "store"
                     }
                 ],
                 "edges": [
                     {
                         "from": "app",
-                        "to": "create",
-                        "label": "save note"
+                        "to": "auth",
+                        "label": "sign in"
+                    },
+                    {
+                        "from": "auth",
+                        "to": "mail",
+                        "label": "reset code"
+                    },
+                    {
+                        "from": "app",
+                        "to": "save",
+                        "label": "autosave"
                     },
                     {
                         "from": "app",
@@ -707,12 +753,18 @@
                         "label": "tool call"
                     },
                     {
-                        "from": "create",
+                        "from": "save",
                         "to": "notes",
-                        "label": "insert"
+                        "label": "saved at once"
                     },
                     {
-                        "from": "create",
+                        "from": "save",
+                        "to": "index",
+                        "label": "10 s later",
+                        "async": true
+                    },
+                    {
+                        "from": "index",
                         "to": "vectors",
                         "label": "vectors"
                     },
@@ -726,7 +778,7 @@
                     "title": "Follow a question",
                     "steps": [
                         {
-                            "note": "You ask a question. It goes to the chat endpoint with your sign-in token.",
+                            "note": "You ask a question. It goes to the chat endpoint with your sign-in token, and the limits are checked.",
                             "paths": [["app", "chat"]]
                         },
                         {
